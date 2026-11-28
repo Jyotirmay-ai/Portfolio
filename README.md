@@ -31,7 +31,7 @@ A high-performance, cyberpunk HUD-inspired portfolio and interactive verified cr
 * **Interactive Dropdown Panel**: Expandable audit trail detailing versions, security deployments, and milestone commits.
 
 ### 4. 📄 Document & Certificate Preview Modal
-* **In-Page PDF Viewer**: Direct preview of all 20 verified certificates and official resume without navigating away.
+* **In-Page PDF Viewer**: Direct preview of all 21 verified certificates and official resume without navigating away.
 * **HUD Action Bar**: Quick controls for **Full Screen**, **Open in New Tab**, **Download PDF**, and **Copy Document Link** with animated toast notifications.
 
 ### 5. 🧭 Mathematically Centered Navigation

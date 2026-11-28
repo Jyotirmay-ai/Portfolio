@@ -1,22 +1,108 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const el = (tag, cls, text) => {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text != null) node.textContent = text;
+  return node;
+};
+
+const appendSegs = (parent, segs) => {
+  for (const seg of segs) {
+    if (typeof seg === 'string') {
+      parent.appendChild(document.createTextNode(seg));
+    } else if (seg.br) {
+      parent.appendChild(document.createElement('br'));
+    } else if (seg.href) {
+      const a = el('a', seg.cls, seg.text);
+      a.href = seg.href;
+      parent.appendChild(a);
+    } else {
+      parent.appendChild(el(seg.tag || 'span', seg.cls, seg.text));
+    }
+  }
+  return parent;
+};
+
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+const isReducedMotion = () => reducedMotionQuery.matches;
+const getCssVar = (name, fallback) => getComputedStyle(document.body).getPropertyValue(name).trim() || fallback;
+
+// Shared Modal Focus Trap
+let activeTrap = null;
+const FOCUSABLE_SEL = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+const getFocusable = (root) => Array.from(root.querySelectorAll(FOCUSABLE_SEL))
+  .filter((node) => !node.closest('[hidden]') && node.offsetParent !== null);
+
+function releaseFocus() {
+  if (!activeTrap) return;
+  document.removeEventListener('keydown', activeTrap.onKeyDown);
+  const { opener } = activeTrap;
+  activeTrap = null;
+  if (opener && document.contains(opener)) opener.focus();
+}
+
+function trapFocus(modalEl) {
+  releaseFocus();
+  const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  const onKeyDown = (e) => {
+    if (e.key !== 'Tab') return;
+    const items = getFocusable(modalEl);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !modalEl.contains(document.activeElement))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+  document.addEventListener('keydown', onKeyDown);
+  activeTrap = { opener, onKeyDown };
+  requestAnimationFrame(() => {
+    const first = getFocusable(modalEl)[0] || modalEl.querySelector('button, [href]');
+    first?.focus();
+  });
+}
+
+// Theme Controller
+const THEMES = ['cyber', 'matrix', 'synth', 'ultra'];
+const THEME_KEY = 'jb_portfolio_theme';
+let refresh3DTheme = null;
+let refreshMatrixTheme = null;
+let toggleMatrixOverlay = null;
+
+function applyTheme(name, persist = true) {
+  if (!THEMES.includes(name)) return false;
+  document.body.classList.remove('theme-matrix', 'theme-synth', 'theme-ultra');
+  if (name !== 'cyber') document.body.classList.add(`theme-${name}`);
+  if (persist) {
+    try { localStorage.setItem(THEME_KEY, name); } catch {}
+  }
+  document.querySelectorAll('.theme-picker [data-theme]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', btn.dataset.theme === name ? 'true' : 'false');
+  });
+  refresh3DTheme?.();
+  refreshMatrixTheme?.();
+  return true;
+}
+
+function initThemePicker() {
+  let saved = 'cyber';
+  try { saved = localStorage.getItem(THEME_KEY) || 'cyber'; } catch {}
+  applyTheme(THEMES.includes(saved) ? saved : 'cyber', false);
+  document.querySelectorAll('.theme-picker [data-theme]').forEach((btn) => {
+    btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+  });
+}
 
 // Hamburger Menu Toggle
 function initHamburgerMenu() {
   const hamburger = document.querySelector('.hamburger');
   const navMenu = document.getElementById('nav-menu');
-  const navLinks = document.querySelectorAll('.nav-links a');
-  
   if (!hamburger || !navMenu) return;
-  
-  hamburger.addEventListener('click', () => {
-    const isOpen = navMenu.classList.toggle('open');
-    hamburger.classList.toggle('active', isOpen);
-    hamburger.setAttribute('aria-expanded', isOpen);
-    document.body.classList.toggle('nav-open', isOpen);
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-  });
-  
-  // Close menu helper
+
   const closeMenu = () => {
     navMenu.classList.remove('open');
     hamburger.classList.remove('active');
@@ -25,48 +111,36 @@ function initHamburgerMenu() {
     document.body.style.overflow = '';
   };
 
-  // Close menu when clicking a link
-  navLinks.forEach(link => {
-    link.addEventListener('click', closeMenu);
+  hamburger.addEventListener('click', () => {
+    const isOpen = navMenu.classList.toggle('open');
+    hamburger.classList.toggle('active', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    document.body.classList.toggle('nav-open', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
   });
 
-  // Close menu when tapping outside (backdrop click)
+  document.querySelectorAll('.nav-links a').forEach((link) => link.addEventListener('click', closeMenu));
+
   document.addEventListener('click', (e) => {
     if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !hamburger.contains(e.target)) {
       closeMenu();
     }
   });
-  
-  // Brand Logo click: navigate to home or smooth-scroll to top if already on home
+
   const brandLogo = document.querySelector('.brand-logo');
-  if (brandLogo) {
-    brandLogo.addEventListener('click', (e) => {
-      closeMenu();
-
-      const isIndex = !window.location.pathname.includes('certificates');
-      if (isIndex) {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        if (window.location.hash) {
-          history.pushState(null, '', window.location.pathname);
-        }
-      }
-    });
-  }
-
-  // Close menu on escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && navMenu.classList.contains('open')) {
-      closeMenu();
+  brandLogo?.addEventListener('click', (e) => {
+    closeMenu();
+    if (!window.location.pathname.includes('certificates')) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: isReducedMotion() ? 'auto' : 'smooth' });
+      if (window.location.hash) history.pushState(null, '', window.location.pathname);
     }
   });
-}
 
-// 3D Three.js Engine Variables — AI Neural Network & Vector Constellation
-let scene, camera, renderer, neuralPoints, neuralLines, ambientDustMesh;
-let targetCamX = 0, targetCamY = 0;
-let windowHalfX = window.innerWidth / 2;
-let windowHalfY = window.innerHeight / 2;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navMenu.classList.contains('open')) closeMenu();
+  });
+}
 
 // Cyberpunk Preloader Engine
 function initPreloader() {
@@ -75,34 +149,62 @@ function initPreloader() {
   const percentText = document.getElementById('preloader-percent');
   const logsContainer = document.getElementById('preloader-logs');
   const enterBtn = document.getElementById('enter-btn');
-
   if (!preloader || !barFill || !percentText) return;
 
+  let seen = false;
+  try { seen = sessionStorage.getItem('jb_preloader_seen') === '1'; } catch {}
+
+  if (seen || window.location.pathname.includes('certificates') || Boolean(window.location.hash) || isReducedMotion()) {
+    preloader.style.display = 'none';
+    preloader.classList.add('fade-out');
+    document.dispatchEvent(new CustomEvent('preloader:dismissed'));
+    return;
+  }
+
   const bootLogs = [
-    "> establishing <span style=\"color:var(--neon-cyan)\">TLS 1.3</span> encrypted channel...",
-    "> validating <span style=\"color:var(--neon-cyan)\">CSP & anti-xss</span> defenses <span style=\"color:#00ff88\">[PASS]</span>",
-    "> zero-trust firewall: origin verified <span style=\"color:#00ff88\">[OK]</span>",
-    "> initializing 3D neural matrix...",
-    "> mounting core interfaces...",
-    "> security shield armed. <span style=\"color:#00ff88\">ready.</span>"
+    ['> establishing ', { cls: 'text-neon-cyan', text: 'TLS 1.3' }, ' encrypted channel...'],
+    ['> validating ', { cls: 'text-neon-cyan', text: 'CSP & anti-xss' }, ' defenses ', { cls: 'text-neon-green', text: '[PASS]' }],
+    ['> zero-trust firewall: origin verified ', { cls: 'text-neon-green', text: '[OK]' }],
+    ['> initializing 3D neural matrix...'],
+    ['> mounting core interfaces...'],
+    ['> security shield armed. ', { cls: 'text-neon-green', text: 'ready.' }]
   ];
 
   let progress = 0;
   let logIndex = 0;
+  let dismissed = false;
+  let interval = null;
+  let autoTimer = null;
 
-  const interval = setInterval(() => {
-    progress += Math.floor(Math.random() * 8) + 4;
-    if (progress > 100) progress = 100;
+  const onKey = (e) => {
+    if (e.key === 'Enter' || e.key === 'Escape') dismiss();
+  };
 
+  function dismiss() {
+    if (dismissed) return;
+    dismissed = true;
+    clearInterval(interval);
+    clearTimeout(autoTimer);
+    preloader.classList.add('fade-out');
+    try { sessionStorage.setItem('jb_preloader_seen', '1'); } catch {}
+    preloader.removeEventListener('click', dismiss);
+    enterBtn?.removeEventListener('click', dismiss);
+    window.removeEventListener('keydown', onKey);
+    document.dispatchEvent(new CustomEvent('preloader:dismissed'));
+  }
+
+  preloader.addEventListener('click', dismiss);
+  enterBtn?.addEventListener('click', dismiss);
+  window.addEventListener('keydown', onKey);
+
+  interval = setInterval(() => {
+    progress = Math.min(100, progress + Math.floor(Math.random() * 8) + 4);
     barFill.style.width = `${progress}%`;
-    percentText.innerText = `${progress}%`;
+    percentText.textContent = `${progress}%`;
 
-    const targetLogIndex = Math.floor((progress / 100) * bootLogs.length);
-    if (targetLogIndex > logIndex && logIndex < bootLogs.length) {
-      const line = document.createElement('div');
-      line.className = 'log-line';
-      line.innerHTML = bootLogs[logIndex];
-      logsContainer.appendChild(line);
+    const targetIdx = Math.floor((progress / 100) * bootLogs.length);
+    if (logsContainer && targetIdx > logIndex && logIndex < bootLogs.length) {
+      logsContainer.appendChild(appendSegs(el('div', 'log-line'), bootLogs[logIndex]));
       logsContainer.scrollTop = logsContainer.scrollHeight;
       logIndex++;
     }
@@ -111,49 +213,56 @@ function initPreloader() {
       clearInterval(interval);
       const badgeText = preloader.querySelector('.sec-badge-text');
       const pulseDot = preloader.querySelector('.sec-pulse-dot');
-      if (badgeText) badgeText.innerText = 'SESSION ENCRYPTED // ACCESS GRANTED';
+      if (badgeText) badgeText.textContent = 'SESSION ENCRYPTED // ACCESS GRANTED';
       if (pulseDot) {
         pulseDot.style.background = '#00ff88';
         pulseDot.style.boxShadow = '0 0 10px #00ff88';
       }
-
-      if (enterBtn) {
-        enterBtn.classList.add('active');
-        const dismiss = () => {
-          preloader.classList.add('fade-out');
-          window.removeEventListener('keydown', handleKey);
-        };
-        const handleKey = (e) => {
-          if (e.key === 'Enter') dismiss();
-        };
-        enterBtn.addEventListener('click', dismiss);
-        window.addEventListener('keydown', handleKey);
-      }
+      enterBtn?.classList.add('active');
+      autoTimer = setTimeout(dismiss, 400);
     }
   }, 75);
 }
 
-function init3D() {
+// 3D Three.js Neural Constellation (Dynamic Import + Visibility/Preloader Pause)
+async function init3D() {
   const container = document.getElementById('webgl-container');
   if (!container) return;
 
-  scene = new THREE.Scene();
+  let THREE;
+  try {
+    THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+  } catch {
+    return;
+  }
+
+  const isMobile = window.innerWidth < 768;
+  const NODE_COUNT = isMobile ? 55 : 135;
+  const MAX_DISTANCE = 150;
+  const MAX_DISTANCE_SQ = MAX_DISTANCE * MAX_DISTANCE;
+  const MAX_LINES = isMobile ? 160 : 380;
+
+  let windowHalfX = window.innerWidth / 2;
+  let windowHalfY = window.innerHeight / 2;
+  let targetCamX = 0;
+  let targetCamY = 0;
+  let rafId = null;
+
+  const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x030611, 0.001);
 
-  camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 1, 2000);
+  const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 1, 2000);
   camera.position.z = 720;
 
-  renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
   container.appendChild(renderer.domElement);
 
-  // Helper: Generates a soft circular glow point texture
-  function createPointTexture() {
-    const canvas = document.createElement('canvas');
-    canvas.width = 64;
-    canvas.height = 64;
-    const ctx = canvas.getContext('2d');
+  const createPointTexture = () => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 64;
+    const ctx = c.getContext('2d');
     const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
     grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
     grad.addColorStop(0.2, 'rgba(0, 240, 255, 0.9)');
@@ -161,50 +270,33 @@ function init3D() {
     grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 64, 64);
-    return new THREE.CanvasTexture(canvas);
-  }
-
-  // 1. AI Vector Embedding Nodes (Neural Graph Points)
-  const NODE_COUNT = 135;
-  const MAX_DISTANCE = 150;
-  const MAX_DISTANCE_SQ = MAX_DISTANCE * MAX_DISTANCE;
-  const MAX_LINES = 380;
+    return new THREE.CanvasTexture(c);
+  };
 
   const nodePositions = new Float32Array(NODE_COUNT * 3);
   const nodeColors = new Float32Array(NODE_COUNT * 3);
+  const nodeSlots = new Uint8Array(NODE_COUNT);
   const nodeVelocities = [];
-
-  const cyan = new THREE.Color(0x00f0ff);
-  const violet = new THREE.Color(0x8a2be2);
-  const emerald = new THREE.Color(0x00ff88);
 
   for (let i = 0; i < NODE_COUNT; i++) {
     const i3 = i * 3;
     nodePositions[i3] = (Math.random() - 0.5) * 1400;
     nodePositions[i3 + 1] = (Math.random() - 0.5) * 950;
     nodePositions[i3 + 2] = (Math.random() - 0.5) * 550 - 60;
-
     nodeVelocities.push({
       x: (Math.random() - 0.5) * 0.32,
       y: (Math.random() - 0.5) * 0.32,
       z: (Math.random() - 0.5) * 0.2
     });
-
-    const rand = Math.random();
-    let col = cyan;
-    if (rand > 0.65) col = violet;
-    else if (rand > 0.85) col = emerald;
-
-    nodeColors[i3] = col.r;
-    nodeColors[i3 + 1] = col.g;
-    nodeColors[i3 + 2] = col.b;
+    const r = Math.random();
+    nodeSlots[i] = r > 0.85 ? 2 : r > 0.65 ? 1 : 0;
   }
 
   const nodesGeometry = new THREE.BufferGeometry();
   nodesGeometry.setAttribute('position', new THREE.BufferAttribute(nodePositions, 3));
   nodesGeometry.setAttribute('color', new THREE.BufferAttribute(nodeColors, 3));
 
-  const nodesMaterial = new THREE.PointsMaterial({
+  const neuralPoints = new THREE.Points(nodesGeometry, new THREE.PointsMaterial({
     size: 7.5,
     map: createPointTexture(),
     vertexColors: true,
@@ -212,41 +304,30 @@ function init3D() {
     opacity: 0.88,
     blending: THREE.AdditiveBlending,
     depthWrite: false
-  });
-
-  neuralPoints = new THREE.Points(nodesGeometry, nodesMaterial);
+  }));
   scene.add(neuralPoints);
 
-  // 2. Dynamic Synapse Connection Lines (Vector Cosine Similary Network)
-  const linePositions = new Float32Array(MAX_LINES * 2 * 3);
-  const lineColors = new Float32Array(MAX_LINES * 2 * 3);
-
   const linesGeometry = new THREE.BufferGeometry();
-  linesGeometry.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
-  linesGeometry.setAttribute('color', new THREE.BufferAttribute(lineColors, 3));
+  linesGeometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(MAX_LINES * 6), 3));
+  linesGeometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(MAX_LINES * 6), 3));
 
-  const linesMaterial = new THREE.LineBasicMaterial({
+  const neuralLines = new THREE.LineSegments(linesGeometry, new THREE.LineBasicMaterial({
     vertexColors: true,
     transparent: true,
     opacity: 0.55,
     blending: THREE.AdditiveBlending,
     depthWrite: false
-  });
-
-  neuralLines = new THREE.LineSegments(linesGeometry, linesMaterial);
+  }));
   scene.add(neuralLines);
 
-  // 3. Deep Latent Space Vector Dust (Ambient Depth Stars)
-  const dustCount = 300;
-  const dustGeometry = new THREE.BufferGeometry();
+  const dustCount = isMobile ? 160 : 300;
   const dustPositions = new Float32Array(dustCount * 3);
-
   for (let i = 0; i < dustCount * 3; i += 3) {
     dustPositions[i] = (Math.random() - 0.5) * 2200;
     dustPositions[i + 1] = (Math.random() - 0.5) * 1800;
     dustPositions[i + 2] = -400 - Math.random() * 1200;
   }
-
+  const dustGeometry = new THREE.BufferGeometry();
   dustGeometry.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
   const dustMaterial = new THREE.PointsMaterial({
     size: 2.2,
@@ -256,45 +337,31 @@ function init3D() {
     blending: THREE.AdditiveBlending,
     depthWrite: false
   });
-
-  ambientDustMesh = new THREE.Points(dustGeometry, dustMaterial);
+  const ambientDustMesh = new THREE.Points(dustGeometry, dustMaterial);
   scene.add(ambientDustMesh);
 
-  document.addEventListener('mousemove', onDocumentMouseMove);
-  window.addEventListener('resize', onWindowResize);
-
-  function animate() {
-    requestAnimationFrame(animate);
-
-    // Silky smooth camera parallax tracking (luxury physics damping)
-    camera.position.x += (targetCamX - camera.position.x) * 0.016;
-    camera.position.y += (-targetCamY - camera.position.y) * 0.016;
-    camera.lookAt(0, 0, 0);
-
-    // Ambient dust slow drift
-    ambientDustMesh.rotation.y += 0.00012;
-
-    // Update Neural Node positions
-    const pos = nodesGeometry.attributes.position.array;
+  function applyPalette() {
+    const palette = [
+      new THREE.Color(getCssVar('--neon-cyan', '#00f0ff')),
+      new THREE.Color(getCssVar('--neon-violet', '#8a2be2')),
+      new THREE.Color(getCssVar('--neon-green', '#00ff88'))
+    ];
     for (let i = 0; i < NODE_COUNT; i++) {
+      const c = palette[nodeSlots[i]];
       const i3 = i * 3;
-      const vel = nodeVelocities[i];
-
-      pos[i3] += vel.x;
-      pos[i3 + 1] += vel.y;
-      pos[i3 + 2] += vel.z;
-
-      // Gentle bounds bounce
-      if (pos[i3] < -720 || pos[i3] > 720) vel.x *= -1;
-      if (pos[i3 + 1] < -480 || pos[i3 + 1] > 480) vel.y *= -1;
-      if (pos[i3 + 2] < -420 || pos[i3 + 2] > 220) vel.z *= -1;
+      nodeColors[i3] = c.r;
+      nodeColors[i3 + 1] = c.g;
+      nodeColors[i3 + 2] = c.b;
     }
-    nodesGeometry.attributes.position.needsUpdate = true;
+    nodesGeometry.attributes.color.needsUpdate = true;
+    dustMaterial.color.copy(palette[0]);
+  }
 
-    // Dynamically calculate Synaptic Lines between neighboring nodes
-    let lineIdx = 0;
+  function updateConnections() {
+    const pos = nodesGeometry.attributes.position.array;
     const lPos = linesGeometry.attributes.position.array;
     const lCol = linesGeometry.attributes.color.array;
+    let lineIdx = 0;
 
     for (let i = 0; i < NODE_COUNT && lineIdx < MAX_LINES; i++) {
       const i3 = i * 3;
@@ -303,487 +370,497 @@ function init3D() {
 
       for (let j = i + 1; j < NODE_COUNT && lineIdx < MAX_LINES; j++) {
         const j3 = j * 3;
-        const dx = x1 - pos[j3];
-        const dy = y1 - pos[j3 + 1];
-        const dz = z1 - pos[j3 + 2];
+        const dx = x1 - pos[j3], dy = y1 - pos[j3 + 1], dz = z1 - pos[j3 + 2];
         const distSq = dx * dx + dy * dy + dz * dz;
-
         if (distSq < MAX_DISTANCE_SQ) {
           const alpha = (1.0 - Math.sqrt(distSq) / MAX_DISTANCE) * 0.72;
-          const line6 = lineIdx * 6;
-
-          // Segment Vertex 1
-          lPos[line6] = x1;
-          lPos[line6 + 1] = y1;
-          lPos[line6 + 2] = z1;
-          lCol[line6] = r1 * alpha;
-          lCol[line6 + 1] = g1 * alpha;
-          lCol[line6 + 2] = b1 * alpha;
-
-          // Segment Vertex 2
-          lPos[line6 + 3] = pos[j3];
-          lPos[line6 + 4] = pos[j3 + 1];
-          lPos[line6 + 5] = pos[j3 + 2];
-          lCol[line6 + 3] = nodeColors[j3] * alpha;
-          lCol[line6 + 4] = nodeColors[j3 + 1] * alpha;
-          lCol[line6 + 5] = nodeColors[j3 + 2] * alpha;
-
+          const k = lineIdx * 6;
+          lPos[k] = x1; lPos[k + 1] = y1; lPos[k + 2] = z1;
+          lCol[k] = r1 * alpha; lCol[k + 1] = g1 * alpha; lCol[k + 2] = b1 * alpha;
+          lPos[k + 3] = pos[j3]; lPos[k + 4] = pos[j3 + 1]; lPos[k + 5] = pos[j3 + 2];
+          lCol[k + 3] = nodeColors[j3] * alpha; lCol[k + 4] = nodeColors[j3 + 1] * alpha; lCol[k + 5] = nodeColors[j3 + 2] * alpha;
           lineIdx++;
         }
       }
     }
-
     linesGeometry.setDrawRange(0, lineIdx * 2);
     linesGeometry.attributes.position.needsUpdate = true;
     linesGeometry.attributes.color.needsUpdate = true;
+  }
 
+  function stepFrame() {
+    camera.position.x += (targetCamX - camera.position.x) * 0.016;
+    camera.position.y += (-targetCamY - camera.position.y) * 0.016;
+    camera.lookAt(0, 0, 0);
+    ambientDustMesh.rotation.y += 0.00012;
+
+    const pos = nodesGeometry.attributes.position.array;
+    for (let i = 0; i < NODE_COUNT; i++) {
+      const i3 = i * 3;
+      const v = nodeVelocities[i];
+      pos[i3] += v.x;
+      pos[i3 + 1] += v.y;
+      pos[i3 + 2] += v.z;
+      if (pos[i3] < -720 || pos[i3] > 720) v.x *= -1;
+      if (pos[i3 + 1] < -480 || pos[i3 + 1] > 480) v.y *= -1;
+      if (pos[i3 + 2] < -420 || pos[i3 + 2] > 220) v.z *= -1;
+    }
+    nodesGeometry.attributes.position.needsUpdate = true;
+    updateConnections();
     renderer.render(scene, camera);
   }
 
-  animate();
+  function animate() {
+    if (document.hidden) {
+      rafId = null;
+      return;
+    }
+    stepFrame();
+    rafId = requestAnimationFrame(animate);
+  }
+
+  refresh3DTheme = () => {
+    applyPalette();
+    updateConnections();
+  };
+
+  document.addEventListener('mousemove', (e) => {
+    targetCamX = (e.clientX - windowHalfX) * 0.1;
+    targetCamY = (e.clientY - windowHalfY) * 0.1;
+  });
+
+  window.addEventListener('resize', () => {
+    windowHalfX = window.innerWidth / 2;
+    windowHalfY = window.innerHeight / 2;
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !rafId) rafId = requestAnimationFrame(animate);
+  });
+
+  applyPalette();
+  rafId = requestAnimationFrame(animate);
 }
 
-function onDocumentMouseMove(event) {
-  targetCamX = (event.clientX - windowHalfX) * 0.1;
-  targetCamY = (event.clientY - windowHalfY) * 0.1;
-}
-
-function onWindowResize() {
-  windowHalfX = window.innerWidth / 2;
-  windowHalfY = window.innerHeight / 2;
-
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-
-  renderer.setSize(window.innerWidth, window.innerHeight);
-}
-
-// Live Interactive Project Simulation Modals
+// Career Goal & Roadmap Modal
 function initSimulators() {
-  // RAR Simulator Trigger
-  window.runRarSimulation = function() {
-    const modal = document.getElementById('sim-modal');
-    const title = document.getElementById('sim-modal-title');
-    const output = document.getElementById('sim-modal-output');
+  const modal = document.getElementById('sim-modal');
+  const titleEl = document.getElementById('sim-modal-title');
+  const output = document.getElementById('sim-modal-output');
+
+  const closeSimModal = () => {
+    if (modal?.classList.contains('active')) {
+      modal.classList.remove('active');
+      releaseFocus();
+    }
+  };
+
+  function openCareerGoalModal() {
     if (!modal || !output) return;
+    if (titleEl) titleEl.textContent = 'CAREER VISION: TARGETING AI ENGINEER & DATA SCIENTIST ROLES';
 
-    title.innerText = "LIVE SIMULATION: AI CANDIDATE RANKING SYSTEM (2-STAGE RAR)";
-    output.innerHTML = "<div>[STARTING RAR PIPELINE SIMULATION...]</div>";
+    const frag = document.createDocumentFragment();
+    frag.appendChild(el('div', 'sim-heading', 'JYOTIRMAY BISWAS — CAREER GOAL & SKILL ROADMAP'));
+    frag.appendChild(appendSegs(el('div', 'sim-body'), [
+      { tag: 'strong', text: 'Ultimate Objective:' },
+      ' To work as an AI Engineer or Data Scientist, contributing to real-world machine learning models, vector search indexers, and data intelligence pipelines.',
+      { br: true }, { br: true },
+      { tag: 'strong', text: 'Active Learning & Hands-on Foundation:' }, { br: true },
+      '• ', { tag: 'strong', text: 'AI/ML & Vector Search:' }, ' SentenceTransformers (SBERT), FAISS Vector Indexing, Retrieval-Augmented Generation (RAG), Groq LLM API.', { br: true },
+      '• ', { tag: 'strong', text: 'Data Science:' }, ' Data cleaning, statistical filtering, Pandas, NumPy, and feature processing.', { br: true },
+      '• ', { tag: 'strong', text: 'Systems & Tools:' }, ' Python core & async programming, Linux, Docker, Git, Cursor, and Claude Code.',
+      { br: true }, { br: true },
+      { tag: 'strong', text: 'Philosophy:' },
+      ' Highly motivated Computer Science undergraduate eager to learn, adapt, and grow within a fast-paced AI or data team.'
+    ]));
+    frag.appendChild(el('div', 'sim-status', '[STATUS]: OPEN TO ENTRY-LEVEL & INTERNSHIP ROLES'));
+
+    output.replaceChildren(frag);
     modal.classList.add('active');
+    trapFocus(modal);
+  }
 
-    const steps = [
-      "> [STAGE 1] Loading candidate dataset: 100,000 profiles...",
-      "> Executing behavioral pre-filter rules (-28% unqualified)...",
-      "> Pre-filter complete. 72,000 candidates remaining.",
-      "> [STAGE 2] Generating SentenceTransformer (SBERT) vector embeddings...",
-      "> Building FAISS Index FlatL2 metric index across 384 dimensions...",
-      "> Querying top 100 candidates by cosine similarity...",
-      "> [STAGE 3] Dispatching top-100 to Groq LLM API (Llama-3.1-8b-instant)...",
-      "> Evaluating across 4 dimensions: Tech Fit, Problem Solving, Code Quality, Culture.",
-      "> Output Checkpoint saved to candidate_ranks_final.csv.",
-      "--------------------------------------------------",
-      "TOP MATCH: Candidate #49102 | Score: 98.4/100 | Recommendation: EVALUATION PASSED"
-    ];
+  document.getElementById('sim-modal-close')?.addEventListener('click', closeSimModal);
+  document.getElementById('career-goal-btn')?.addEventListener('click', openCareerGoalModal);
 
-    let idx = 0;
-    const interval = setInterval(() => {
-      if (idx < steps.length) {
-        const line = document.createElement('div');
-        line.innerText = steps[idx];
-        output.appendChild(line);
-        output.scrollTop = output.scrollHeight;
-        idx++;
-      } else {
-        clearInterval(interval);
-      }
-    }, 400);
-  };
-
-  // Ghost Protocol Simulator Trigger
-  window.runGhostSimulation = function() {
-    const modal = document.getElementById('sim-modal');
-    const title = document.getElementById('sim-modal-title');
-    const output = document.getElementById('sim-modal-output');
-    if (!modal || !output) return;
-
-    title.innerText = "LIVE SIMULATION: GHOST PROTOCOL AES-256 TOR ROUTING";
-    output.innerHTML = "<div>[INITIALIZING ZERO-TRUST EPHEMERAL MESH...]</div>";
-    modal.classList.add('active');
-
-    const steps = [
-      "> Plaintext Input: 'AI & Data Science Learning Roadmap Payload'",
-      "> Generating 256-bit AES symmetric key in Web Worker RAM...",
-      "> Encrypting plaintext payload -> Ciphertext: 8f3a91c7b04e229d11fa88...",
-      "> Initiating SOCKS5 proxy to Tor Hidden Service (.onion)...",
-      "> Establishing WebSocket handshake via Socket.IO over RAM...",
-      "> Server relaying encrypted payload... (No Database written)",
-      "> Recipient received payload & decrypted AES-256 in browser.",
-      "> Wiping RAM session keys... Memory cleared safely."
-    ];
-
-    let idx = 0;
-    const interval = setInterval(() => {
-      if (idx < steps.length) {
-        const line = document.createElement('div');
-        line.innerText = steps[idx];
-        output.appendChild(line);
-        output.scrollTop = output.scrollHeight;
-        idx++;
-      } else {
-        clearInterval(interval);
-      }
-    }, 450);
-  };
-
-  // Career Goal & Roadmap Modal Trigger
-  window.openCareerGoalModal = function() {
-    const modal = document.getElementById('sim-modal');
-    const title = document.getElementById('sim-modal-title');
-    const output = document.getElementById('sim-modal-output');
-    if (!modal || !output) return;
-
-    title.innerText = "CAREER VISION: TARGETING AI ENGINEER & DATA SCIENTIST ROLES";
-    output.innerHTML = `
-      <div style="color:var(--neon-cyan); font-weight:700;">JYOTIRMAY BISWAS — CAREER GOAL & SKILL ROADMAP</div>
-      <div style="margin:10px 0; color:#fff; line-height:1.7;">
-        <strong>Ultimate Objective:</strong> To work as an AI Engineer or Data Scientist, contributing to real-world machine learning models, vector search indexers, and data intelligence pipelines.<br><br>
-        <strong>Active Learning & Hands-on Foundation:</strong><br>
-        • <strong>AI/ML & Vector Search:</strong> SentenceTransformers (SBERT), FAISS Vector Indexing, Retrieval-Augmented Generation (RAG), Groq LLM API.<br>
-        • <strong>Data Science:</strong> Data cleaning, statistical filtering, Pandas, NumPy, and feature processing.<br>
-        • <strong>Systems & Tools:</strong> Python core & async programming, Linux, Docker, Git, Cursor, and Claude Code.<br><br>
-        <strong>Philosophy:</strong> Highly motivated Computer Science undergraduate eager to learn, adapt, and grow within a fast-paced AI or data team.
-      </div>
-      <div style="color:var(--neon-green); margin-top:8px;">[STATUS]: OPEN TO ENTRY-LEVEL & INTERNSHIP ROLES</div>
-    `;
-    modal.classList.add('active');
-  };
-
-  window.closeSimModal = function() {
-    const modal = document.getElementById('sim-modal');
-    if (modal) modal.classList.remove('active');
-  };
-
-  // Close modal when clicking the dark backdrop or pressing Escape
-  const simModal = document.getElementById('sim-modal');
-  if (simModal) {
-    simModal.addEventListener('click', (e) => {
-      if (e.target === simModal) {
-        window.closeSimModal();
-      }
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeSimModal();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && simModal.classList.contains('active')) {
-        window.closeSimModal();
-      }
+      if (e.key === 'Escape' && modal.classList.contains('active')) closeSimModal();
     });
   }
 }
 
-// Document Preview Modal Engine (Certificates & Resume)
+// Document Preview Modal Engine (Certificates & Resume + Mobile PDF Fallback)
 function initDocPreview() {
-  window.openDocPreview = function(url, title = 'Document Preview', issuer = '') {
-    const modal = document.getElementById('doc-preview-modal');
-    const iframe = document.getElementById('doc-modal-iframe');
-    const titleEl = document.getElementById('doc-modal-title');
-    const issuerEl = document.getElementById('doc-modal-issuer');
-    const newTabEl = document.getElementById('doc-modal-newtab');
-    const downloadEl = document.getElementById('doc-modal-download');
-    const loader = document.getElementById('doc-modal-loader');
-    
-    if (!modal || !iframe) return;
+  const modal = document.getElementById('doc-preview-modal');
+  const iframe = document.getElementById('doc-modal-iframe');
+  if (!modal || !iframe) return;
 
-    if (titleEl) titleEl.innerText = title;
-    if (issuerEl) issuerEl.innerText = issuer || 'Verified Credential Archive';
-    if (newTabEl) newTabEl.href = url;
-    if (downloadEl) downloadEl.href = url;
+  const titleEl = document.getElementById('doc-modal-title');
+  const issuerEl = document.getElementById('doc-modal-issuer');
+  const newTabEl = document.getElementById('doc-modal-newtab');
+  const downloadEl = document.getElementById('doc-modal-download');
+  const loader = document.getElementById('doc-modal-loader');
+  const fallback = document.getElementById('doc-modal-fallback');
+  const fbTitle = document.getElementById('doc-fallback-title');
+  const fbIssuer = document.getElementById('doc-fallback-issuer');
+  const fbNewTab = document.getElementById('doc-fallback-newtab');
+  const fbDownload = document.getElementById('doc-fallback-download');
+  const fbTryEmbed = document.getElementById('doc-fallback-try-embed');
 
+  let loadTimer = null;
+  let currentUrl = '';
+
+  const isSafeDocUrl = (url) => {
+    if (!url) return false;
+    try {
+      const parsed = new URL(url, window.location.href);
+      const safeProto = ['http:', 'https:', 'file:'].includes(parsed.protocol);
+      return safeProto && parsed.origin === window.location.origin && parsed.pathname.toLowerCase().endsWith('.pdf');
+    } catch {
+      return false;
+    }
+  };
+
+  const showFallback = () => {
+    clearTimeout(loadTimer);
+    if (loader) loader.style.display = 'none';
+    iframe.hidden = true;
+    iframe.style.display = 'none';
+    if (fallback) fallback.hidden = false;
+  };
+
+  const loadEmbed = (url) => {
+    clearTimeout(loadTimer);
+    if (fallback) fallback.hidden = true;
+    iframe.hidden = false;
+    iframe.style.display = '';
     if (loader) loader.style.display = 'flex';
-
-    // Set PDF src with embedded viewer parameters
-    iframe.src = url + '#toolbar=1&navpanes=0';
+    loadTimer = setTimeout(showFallback, 4500);
     iframe.onload = () => {
+      clearTimeout(loadTimer);
       if (loader) loader.style.display = 'none';
     };
+    iframe.onerror = showFallback;
+    iframe.src = `${url}#toolbar=1&navpanes=0`;
+  };
+
+  function openDocPreview(url, title = 'Document Preview', issuer = '') {
+    if (!isSafeDocUrl(url)) return;
+    currentUrl = url;
+    const resolvedIssuer = issuer || 'Verified Credential Archive';
+
+    if (titleEl) titleEl.textContent = title;
+    if (issuerEl) issuerEl.textContent = resolvedIssuer;
+    if (newTabEl) newTabEl.href = url;
+    if (downloadEl) downloadEl.href = url;
+    if (fbTitle) fbTitle.textContent = title;
+    if (fbIssuer) fbIssuer.textContent = resolvedIssuer;
+    if (fbNewTab) fbNewTab.href = url;
+    if (fbDownload) fbDownload.href = url;
+
+    const isCoarseMobile = window.matchMedia('(pointer: coarse)').matches && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    if (isCoarseMobile) showFallback();
+    else loadEmbed(url);
 
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
-  };
-
-  window.closeDocPreview = function() {
-    const modal = document.getElementById('doc-preview-modal');
-    const iframe = document.getElementById('doc-modal-iframe');
-    if (modal) {
-      modal.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-    if (iframe) {
-      setTimeout(() => {
-        iframe.src = 'about:blank';
-      }, 250);
-    }
-  };
-
-  const docModal = document.getElementById('doc-preview-modal');
-  if (docModal) {
-    docModal.addEventListener('click', (e) => {
-      if (e.target === docModal) {
-        window.closeDocPreview();
-      }
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && docModal.classList.contains('active')) {
-        window.closeDocPreview();
-      }
-    });
+    trapFocus(modal);
   }
 
-  // Intercept all certificate view buttons for instant in-page preview
+  function closeDocPreview() {
+    clearTimeout(loadTimer);
+    if (!modal.classList.contains('active')) return;
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+    releaseFocus();
+    setTimeout(() => { iframe.src = 'about:blank'; }, 250);
+  }
+
+  fbTryEmbed?.addEventListener('click', () => {
+    if (currentUrl) loadEmbed(currentUrl);
+  });
+
+  modal.querySelectorAll('.btn-doc-close').forEach((btn) => btn.addEventListener('click', closeDocPreview));
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeDocPreview();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) closeDocPreview();
+  });
+
   document.addEventListener('click', (e) => {
     const viewBtn = e.target.closest('.btn-cert-view');
     if (viewBtn) {
       const url = viewBtn.getAttribute('href');
-      if (url && url.endsWith('.pdf')) {
+      if (isSafeDocUrl(url)) {
         e.preventDefault();
         const card = viewBtn.closest('.certificate-card');
-        const title = card ? card.querySelector('.certificate-title')?.innerText : 'Verified Certificate';
-        const issuer = card ? card.querySelector('.certificate-issuer')?.innerText : '';
-        window.openDocPreview(url, title, issuer);
+        openDocPreview(
+          url,
+          card?.querySelector('.certificate-title')?.textContent?.trim() || 'Verified Certificate',
+          card?.querySelector('.certificate-issuer')?.textContent?.trim() || ''
+        );
+      }
+      return;
+    }
+
+    const trigger = e.target.closest('.js-open-doc-preview');
+    if (trigger) {
+      const url = trigger.dataset.docUrl || trigger.getAttribute('href');
+      if (isSafeDocUrl(url)) {
+        e.preventDefault();
+        openDocPreview(url, trigger.dataset.docTitle || 'Document Preview', trigger.dataset.docIssuer || '');
       }
     }
   });
 }
 
-// Matrix Rain Animation Engine
+// Matrix Rain Animation Engine (On-Demand + Visibility/Motion Gated)
 function initMatrixRain() {
   const canvas = document.getElementById('matrix-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+  if (!ctx) return;
 
   const chars = '0123456789ABCDEFHIJKLMNOPQRSTUVWXYZ@#$%&*+=-';
   const fontSize = 14;
-  const columns = Math.floor(canvas.width / fontSize);
-  const drops = Array(columns).fill(1);
+  let columns = 0;
+  let drops = [];
+  let rafId = null;
+  let lastDraw = 0;
+  let resizeTimer = null;
 
-  function drawMatrix() {
-    ctx.fillStyle = 'rgba(5, 7, 15, 0.08)';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  const getRainColor = () => document.body.className.includes('theme-')
+    ? getCssVar('--neon-cyan', '#00ff88')
+    : getCssVar('--neon-green', '#00ff88');
+  let rainColor = getRainColor();
 
-    ctx.fillStyle = '#00ff88';
-    ctx.font = `${fontSize}px 'Fira Code', monospace`;
+  const resizeCanvas = () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    columns = Math.max(1, Math.floor(canvas.width / fontSize));
+    drops = Array(columns).fill(1);
+  };
 
-    for (let i = 0; i < drops.length; i++) {
-      const text = chars.charAt(Math.floor(Math.random() * chars.length));
-      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-        drops[i] = 0;
-      }
-      drops[i]++;
+  const drawFrame = (ts) => {
+    if (!canvas.classList.contains('active') || document.hidden || isReducedMotion()) {
+      rafId = null;
+      return;
     }
-  }
+    if (ts - lastDraw >= 40) {
+      lastDraw = ts;
+      ctx.fillStyle = 'rgba(5, 7, 15, 0.08)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = rainColor;
+      ctx.font = `${fontSize}px 'Fira Code', monospace`;
 
-  setInterval(drawMatrix, 40);
+      for (let i = 0; i < drops.length; i++) {
+        ctx.fillText(chars.charAt(Math.floor(Math.random() * chars.length)), i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+    }
+    rafId = requestAnimationFrame(drawFrame);
+  };
+
+  const syncMatrix = () => {
+    if (canvas.classList.contains('active') && !document.hidden && !isReducedMotion()) {
+      if (!rafId) rafId = requestAnimationFrame(drawFrame);
+    } else if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  };
+
+  resizeCanvas();
+  refreshMatrixTheme = () => { rainColor = getRainColor(); };
+
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resizeCanvas, 150);
+  });
+  document.addEventListener('visibilitychange', syncMatrix);
+
+  toggleMatrixOverlay = () => {
+    if (isReducedMotion()) {
+      canvas.classList.remove('active');
+      syncMatrix();
+      return false;
+    }
+    canvas.classList.toggle('active');
+    syncMatrix();
+    return canvas.classList.contains('active');
+  };
 }
 
-// Resume Tabs Handler
+// Accessible Resume Tabs Handler
 function initResumeTabs() {
-  const tabs = document.querySelectorAll('.tab-btn');
-  const contents = document.querySelectorAll('.tab-content');
+  const tablist = document.querySelector('.resume-tabs');
+  const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+  const contents = Array.from(document.querySelectorAll('.tab-content'));
+  if (!tabs.length || !contents.length) return;
 
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      contents.forEach(c => c.classList.remove('active'));
-
-      tab.classList.add('active');
-      const target = document.getElementById(tab.dataset.tab);
-      if (target) target.classList.add('active');
+  const activateTab = (tab, moveFocus = false) => {
+    tabs.forEach((t) => {
+      const active = t === tab;
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+      t.setAttribute('tabindex', active ? '0' : '-1');
     });
+    contents.forEach((panel) => {
+      const active = panel.id === tab.dataset.tab;
+      panel.classList.toggle('active', active);
+      panel.hidden = !active;
+    });
+    if (moveFocus) tab.focus();
+  };
+
+  activateTab(tabs.find((t) => t.classList.contains('active')) || tabs[0]);
+
+  tabs.forEach((tab) => tab.addEventListener('click', () => activateTab(tab)));
+
+  tablist?.addEventListener('keydown', (e) => {
+    const idx = tabs.indexOf(document.activeElement);
+    if (idx === -1) return;
+    let next = -1;
+    if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = tabs.length - 1;
+    if (next !== -1) {
+      e.preventDefault();
+      activateTab(tabs[next], true);
+    }
   });
 }
 
-// Copy Resume as Markdown for Recruiters
-function copyMarkdownResume() {
-  const markdownText = `# JYOTIRMAY BISWAS - RESUME
-Contact: Kolkata, India | jyotirmaybiswas.workspace@gmail.com | +91 8017760704
-
-## CAREER GOAL: AI ENGINEER & DATA SCIENTIST
-
-## CAREER OBJECTIVE
-Computer Science undergraduate actively building toward a career as an AI Engineer and Data Scientist. Possesses strong Python fundamentals and hands-on project experience — including a 2-stage AI candidate ranking system using vector search (SBERT, FAISS) and LLM explainable scoring. Eager to join an engineering or data team to learn, contribute, and build scalable AI solutions.
-
-## TECHNICAL SKILLS
-- Programming Languages: Python, Java (Basics)
-- AI/ML & Vector Search: SentenceTransformers (SBERT), FAISS Vector Indexing, Groq LLM API (Llama-3.1), RAG Pipelines, TF-IDF
-- Data Science & Data Analytics: Pandas, NumPy, Data Cleaning & Quality, Statistical Pre-filtering, Feature Processing, Model Evaluation
-- Tools & Operating Systems: Linux, Docker, Git / GitHub, VS Code, Claude Code
-
-## FEATURED PROJECTS
-1. AI Candidate Ranking System (2026):
-   - 2-Stage Retrieval-Augmented Ranking (RAR) pipeline filtering 100k job candidates.
-   - SBERT + FAISS vector search narrowing 71k to top 100 candidates.
-   - Groq LLM API (Llama-3.1-8b) scoring across 4 dimensions with explainable reasoning.
-
-2. Ghost Protocol Chat (2025):
-   - Zero-trust ephemeral messaging app over Tor onion routing.
-   - Python/Flask backend, static HTML/JS frontend, AES-256 client-side encryption.
-   - WebSockets (Socket.IO) RAM-only ephemeral storage.
-
-## EDUCATION
-- BTECH in Computer Science & Engineering | Dr. Sudhir Chandra Sur Institute (Exp. 2028)
-- Diploma in Computer Science & Technology | K. G. Engineering Institute (2025)`;
-
-  navigator.clipboard.writeText(markdownText).then(() => {
-    showToast('SUCCESS: Markdown Resume copied to clipboard!');
-  });
-}
-
-function showToast(msg) {
-  const toast = document.getElementById('toast-notice');
-  if (!toast) return;
-  toast.innerText = msg;
-  toast.style.display = 'block';
-  setTimeout(() => {
-    toast.style.display = 'none';
-  }, 3000);
-}
-
-// Terminal Handler
+// Terminal Handler (Safe DOM)
 function initTerminal() {
   const input = document.getElementById('terminal-input');
   const body = document.getElementById('terminal-body');
   if (!input || !body) return;
 
-  // Command history buffer
   const commandHistory = [];
   let historyIndex = -1;
   const MAX_HISTORY = 50;
 
+  const certLines = [
+    { cls: 'text-neon-cyan', text: '[VERIFIED CERTIFICATIONS ARCHIVE - 21 RECORDS]' }, { br: true },
+    '- ', { cls: 'text-neon-green', text: 'AI & Data Science:' }, ' Kharagpur Data Science Hackathon (IIT Kharagpur), Ultimate Data Science Course, IBM Datathon 2026', { br: true },
+    '- ', { cls: 'text-neon-pink', text: 'Space & Science:' }, ' ISRO Technical Program 2026, REFET 2026, NASA Space Apps', { br: true },
+    '- ', { cls: 'text-neon-cyan', text: 'Hackathons & Tech:' }, ' Smart India Hackathon (SIH 2026), Adobe GenSolve, IIT-KGP Fugacity, HackShastra (R1 & R2), Srijan, Product Space, 4th Regional Conclave', { br: true },
+    '- ', { cls: 'text-accent-purple', text: 'Industry Simulations:' }, ' Deloitte Cyber Security, Deloitte Technology, Tata Cybersecurity Analyst, EA Sports', { br: true },
+    '- ', { cls: 'text-accent-amber', text: 'Academics:' }, ' B.Tech CSE (3rd/4th Sems), Diploma in CST, Secondary Board Record', { br: true },
+    'Explore all records: ', { href: 'certificates', cls: 'text-neon-green', text: '/certificates' }
+  ];
+
   const commands = {
-    help: `Available Commands:
-  - <span style="color: var(--neon-cyan)">bio</span>: Profile & career objective
-  - <span style="color: var(--neon-cyan)">skills</span>: Technical skills & AI/ML stack matrix
-  - <span style="color: var(--neon-cyan)">projects</span>: Detailed real-world engineering & data projects
-  - <span style="color: var(--neon-cyan)">certs</span>: 20 verified credentials (ISRO, IIT-KGP, Deloitte, Tata, etc.)
-  - <span style="color: var(--neon-cyan)">goal</span>: Career vision for AI Engineer & Data Scientist roles
-  - <span style="color: var(--neon-cyan)">matrix</span>: Toggle digital green Matrix rain animation
-  - <span style="color: var(--neon-cyan)">contact</span>: Email, phone, location & links
-  - <span style="color: var(--neon-cyan)">clear</span>: Clear terminal console
-  - <span style="color: var(--neon-cyan)">history</span>: Show command history`,
-
-    bio: `<span style="color: var(--neon-cyan)">[JYOTIRMAY BISWAS]</span>
-Computer Science undergraduate passionate about Artificial Intelligence, Data Science, and building intelligent software with Python. Enthusiastic about machine learning models, smart data pipelines, and real-world problem solving. Always eager to learn, build, and collaborate!`,
-
-    certs: `<span style="color: var(--neon-cyan)">[VERIFIED CERTIFICATIONS ARCHIVE - 20 RECORDS]</span>
-- <span style="color: var(--neon-green)">AI & Data Science:</span> Kharagpur Data Science Hackathon (IIT Kharagpur), Ultimate Data Science Course
-- <span style="color: var(--neon-pink)">Space & Science:</span> ISRO Technical Program 2026, REFET 2026, NASA Space Apps
-- <span style="color: var(--neon-cyan)">Hackathons & Tech:</span> Smart India Hackathon (SIH 2026), Adobe GenSolve, IIT-KGP Fugacity, HackShastra (R1 & R2), Srijan, Product Space, 4th Regional Conclave
-- <span style="color: #c084fc">Industry Simulations:</span> Deloitte Cyber Security, Deloitte Technology, Tata Cybersecurity Analyst, EA Sports
-- <span style="color: #ffbd2e">Academics:</span> B.Tech CSE (3rd/4th Sems), Diploma in CST, Secondary Board Record
-Explore all records: <a href="certificates" style="color:var(--neon-green); text-decoration:underline;">/certificates</a>`,
-
-    certificates: `<span style="color: var(--neon-cyan)">[VERIFIED CERTIFICATIONS ARCHIVE - 20 RECORDS]</span>
-- <span style="color: var(--neon-green)">AI & Data Science:</span> Kharagpur Data Science Hackathon (IIT Kharagpur), Ultimate Data Science Course
-- <span style="color: var(--neon-pink)">Space & Science:</span> ISRO Technical Program 2026, REFET 2026, NASA Space Apps
-- <span style="color: var(--neon-cyan)">Hackathons & Tech:</span> Smart India Hackathon (SIH 2026), Adobe GenSolve, IIT-KGP Fugacity, HackShastra (R1 & R2), Srijan, Product Space, 4th Regional Conclave
-- <span style="color: #c084fc">Industry Simulations:</span> Deloitte Cyber Security, Deloitte Technology, Tata Cybersecurity Analyst, EA Sports
-- <span style="color: #ffbd2e">Academics:</span> B.Tech CSE (3rd/4th Sems), Diploma in CST, Secondary Board Record
-Explore all records: <a href="certificates" style="color:var(--neon-green); text-decoration:underline;">/certificates</a>`,
-
-    skills: `<span style="color: var(--neon-cyan)">[TECHNICAL SKILLS MATRIX]</span>
-- Programming Languages: Python, Java (Basics)
-- AI/ML & Vector Search: SentenceTransformers (SBERT), FAISS Vector Index, Groq LLM API (Llama-3.1), RAG Architectures, TF-IDF
-- Data Science & Analytics: Pandas, NumPy, Data Cleaning & Quality, Statistical Pre-filtering, Feature Processing, Model Evaluation
-- Tools & OS Environment: Linux, Docker, Git / GitHub, VS Code, Claude Code`,
-
-    projects: `<span style="color: var(--neon-cyan)">[FEATURED PROJECTS]</span>
-1. <span style="color: var(--neon-pink)">AI Candidate Ranking System</span> (Python, SBERT, FAISS, Groq LLM)
-   - 2-stage RAR pipeline filtering 100k candidates using vector embeddings & Llama-3.1 LLM explainable scoring.
-2. <span style="color: var(--neon-pink)">Ghost Protocol Chat</span> (Python, Flask, Socket.IO, Tor, Ngrok, AES-256)
-   - Zero-trust encrypted ephemeral messaging app over Tor network with RAM-only storage.`,
-
-    goal: `<span style="color: var(--neon-green)">[CAREER GOAL & VISION]</span>
-Actively aspiring to become an AI Engineer or Data Scientist. Focused on building practical experience with vector search, semantic embeddings, data analytics, and modern AI tools. Open to entry-level and internship roles!`,
-
-    contact: `<span style="color: var(--neon-cyan)">[CONTACT INFORMATION]</span>
-- Email: jyotirmaybiswas.workspace@gmail.com
-- Phone: +91 8017760704
-- Location: Kolkata, India`,
-
-    history: `<span style="color: var(--neon-cyan)">[COMMAND HISTORY]</span>
-Use <span style="color: var(--neon-green)">↑/↓ arrows</span> to navigate previous commands.
-Type <span style="color: var(--neon-cyan)">clear</span> to clear terminal.`
+    help: [
+      'Available Commands:', { br: true },
+      '  - ', { cls: 'text-neon-cyan', text: 'bio' }, ': Profile & career objective', { br: true },
+      '  - ', { cls: 'text-neon-cyan', text: 'skills' }, ': Technical skills & AI/ML stack matrix', { br: true },
+      '  - ', { cls: 'text-neon-cyan', text: 'projects' }, ': Detailed real-world engineering & data projects', { br: true },
+      '  - ', { cls: 'text-neon-cyan', text: 'certs' }, ': 21 verified credentials (ISRO, IIT-KGP, Deloitte, Tata, IBM, etc.)', { br: true },
+      '  - ', { cls: 'text-neon-cyan', text: 'goal' }, ': Career vision for AI Engineer & Data Scientist roles', { br: true },
+      '  - ', { cls: 'text-neon-cyan', text: 'theme <name>' }, ': Switch HUD theme (cyber | matrix | synth | ultra)', { br: true },
+      '  - ', { cls: 'text-neon-cyan', text: 'matrix' }, ': Toggle digital Matrix rain animation', { br: true },
+      '  - ', { cls: 'text-neon-cyan', text: 'contact' }, ': Email, phone, location & links', { br: true },
+      '  - ', { cls: 'text-neon-cyan', text: 'clear' }, ': Clear terminal console', { br: true },
+      '  - ', { cls: 'text-neon-cyan', text: 'history' }, ': Show command history'
+    ],
+    bio: [
+      { cls: 'text-neon-cyan', text: '[JYOTIRMAY BISWAS]' }, { br: true },
+      'Computer Science undergraduate passionate about Artificial Intelligence, Data Science, and building intelligent software with Python. Enthusiastic about machine learning models, smart data pipelines, and real-world problem solving. Always eager to learn, build, and collaborate!'
+    ],
+    certs: certLines,
+    certificates: certLines,
+    skills: [
+      { cls: 'text-neon-cyan', text: '[TECHNICAL SKILLS MATRIX]' }, { br: true },
+      '- Programming Languages: Python, Java (Basics)', { br: true },
+      '- AI/ML & Vector Search: SentenceTransformers (SBERT), FAISS Vector Index, Groq LLM API (Llama-3.1), RAG Architectures, TF-IDF', { br: true },
+      '- Data Science & Analytics: Pandas, NumPy, Data Cleaning & Quality, Statistical Pre-filtering, Feature Processing, Model Evaluation', { br: true },
+      '- Tools & OS Environment: Linux, Docker, Git / GitHub, VS Code, Claude Code'
+    ],
+    projects: [
+      { cls: 'text-neon-cyan', text: '[FEATURED PROJECTS]' }, { br: true },
+      '1. ', { cls: 'text-neon-pink', text: 'AI Candidate Ranking System' }, ' (Python, SBERT, FAISS, Groq LLM)', { br: true },
+      '   - 2-stage RAR pipeline filtering 100k candidates using vector embeddings & Llama-3.1 LLM explainable scoring.', { br: true },
+      '2. ', { cls: 'text-neon-pink', text: 'Ghost Protocol Chat' }, ' (Python, Flask, Socket.IO, Tor, Ngrok, AES-256)', { br: true },
+      '   - Zero-trust encrypted ephemeral messaging app over Tor network with RAM-only storage.'
+    ],
+    goal: [
+      { cls: 'text-neon-green', text: '[CAREER GOAL & VISION]' }, { br: true },
+      'Actively aspiring to become an AI Engineer or Data Scientist. Focused on building practical experience with vector search, semantic embeddings, data analytics, and modern AI tools. Open to entry-level and internship roles!'
+    ],
+    contact: [
+      { cls: 'text-neon-cyan', text: '[CONTACT INFORMATION]' }, { br: true },
+      '- Email: jyotirmaybiswas.workspace@gmail.com', { br: true },
+      '- Phone: +91 8017760704', { br: true },
+      '- Location: Kolkata, India'
+    ],
+    history: [
+      { cls: 'text-neon-cyan', text: '[COMMAND HISTORY]' }, { br: true },
+      'Use ', { cls: 'text-neon-green', text: '↑/↓ arrows' }, ' to navigate previous commands.', { br: true },
+      'Type ', { cls: 'text-neon-cyan', text: 'clear' }, ' to clear terminal.'
+    ]
   };
 
-  function addToHistory(cmd) {
-    if (cmd && cmd !== commandHistory[commandHistory.length - 1]) {
-      commandHistory.push(cmd);
-      if (commandHistory.length > MAX_HISTORY) commandHistory.shift();
-    }
-    historyIndex = commandHistory.length;
-  }
+  const allCommandNames = [...Object.keys(commands), 'clear', 'matrix', 'theme'];
 
-  function navigateHistory(direction) {
-    if (commandHistory.length === 0) return;
-    
-    historyIndex = Math.max(0, Math.min(commandHistory.length, historyIndex + direction));
-    
-    if (historyIndex < commandHistory.length) {
-      input.value = commandHistory[historyIndex];
-    } else {
-      input.value = '';
-    }
-    
-    // Move cursor to end
+  const appendLine = (segs, styleColor) => {
+    const line = appendSegs(el('div', 'terminal-line'), segs);
+    if (styleColor) line.style.color = styleColor;
+    body.appendChild(line);
+  };
+
+  const navigateHistory = (dir) => {
+    if (!commandHistory.length) return;
+    historyIndex = Math.max(0, Math.min(commandHistory.length, historyIndex + dir));
+    input.value = historyIndex < commandHistory.length ? commandHistory[historyIndex] : '';
     input.setSelectionRange(input.value.length, input.value.length);
-  }
-
-  function escapeHTML(str) {
-    if (typeof str !== 'string') return '';
-    return str.replace(/[&<>'"]/g, tag => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      "'": '&#39;',
-      '"': '&quot;'
-    }[tag] || tag));
-  }
+  };
 
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
-      const val = input.value.trim().toLowerCase();
-      const safeVal = escapeHTML(val);
+      const raw = input.value.trim();
+      const val = raw.toLowerCase();
+      const [cmd, arg] = val.split(/\s+/);
 
-      const cmdLine = document.createElement('div');
-      cmdLine.className = 'terminal-line';
-      cmdLine.innerHTML = `<span class="terminal-prompt">jyotirmay@portfolio-hud:~$</span> ${safeVal}`;
-      body.appendChild(cmdLine);
+      appendLine([{ cls: 'terminal-prompt', text: 'jyotirmay@portfolio-hud:~$' }, ` ${raw}`]);
+      if (val && val !== commandHistory[commandHistory.length - 1]) {
+        commandHistory.push(val);
+        if (commandHistory.length > MAX_HISTORY) commandHistory.shift();
+      }
+      historyIndex = commandHistory.length;
 
-      addToHistory(val);
-
-      if (val === 'clear') {
-        body.innerHTML = '';
-      } else if (val === 'matrix') {
-        const matCanvas = document.getElementById('matrix-canvas');
-        matCanvas.classList.toggle('active');
-        const outLine = document.createElement('div');
-        outLine.className = 'terminal-line';
-        outLine.innerHTML = `<span style="color: var(--neon-green)">[MATRIX RAIN TOGGLED]</span> Digital rain overlay state flipped.`;
-        body.appendChild(outLine);
+      if (cmd === 'clear') {
+        body.replaceChildren();
+      } else if (cmd === 'matrix') {
+        const active = toggleMatrixOverlay?.();
+        appendLine(
+          isReducedMotion()
+            ? [{ cls: 'text-neon-cyan', text: '[REDUCED MOTION]' }, ' Matrix rain skipped under prefers-reduced-motion.']
+            : [{ cls: 'text-neon-green', text: `[MATRIX RAIN ${active ? 'ENABLED' : 'DISABLED'}]` }, ' Digital rain overlay updated.']
+        );
+      } else if (cmd === 'theme') {
+        if (!arg) {
+          appendLine([{ cls: 'text-neon-cyan', text: '[HUD THEMES]' }, ` Available: ${THEMES.join(', ')}. Usage: theme <name>`]);
+        } else if (applyTheme(arg)) {
+          appendLine([{ cls: 'text-neon-green', text: '[THEME UPDATED]' }, ` Active HUD palette set to '${arg}'.`]);
+        } else {
+          appendLine([`Unknown theme '${arg}'. Valid options: ${THEMES.join(', ')}.`], '#ff5f56');
+        }
       } else if (commands[val]) {
-        const outLine = document.createElement('div');
-        outLine.className = 'terminal-line';
-        outLine.innerHTML = commands[val];
-        body.appendChild(outLine);
+        appendLine(commands[val]);
       } else if (val !== '') {
-        const errLine = document.createElement('div');
-        errLine.className = 'terminal-line';
-        errLine.style.color = '#ff5f56';
-        errLine.innerHTML = `Command not recognized: '${safeVal}'. Type <span style="color: var(--neon-cyan)">help</span> for available commands.`;
-        body.appendChild(errLine);
+        appendLine([`Command not recognized: '${val}'. Type `, { cls: 'text-neon-cyan', text: 'help' }, ' for available commands.'], '#ff5f56');
       }
 
       input.value = '';
@@ -796,139 +873,231 @@ Type <span style="color: var(--neon-cyan)">clear</span> to clear terminal.`
       navigateHistory(1);
     } else if (e.key === 'Tab') {
       e.preventDefault();
-      // Basic tab completion for known commands
       const val = input.value.trim().toLowerCase();
-      const matches = Object.keys(commands).filter(cmd => cmd.startsWith(val));
+      const matches = allCommandNames.filter((name) => name.startsWith(val));
       if (matches.length === 1) {
         input.value = matches[0];
       } else if (matches.length > 1) {
-        const outLine = document.createElement('div');
-        outLine.className = 'terminal-line';
-        outLine.innerHTML = matches.join('  ');
-        body.appendChild(outLine);
+        body.appendChild(el('div', 'terminal-line', matches.join('  ')));
         body.scrollTop = body.scrollHeight;
       }
     }
   });
 }
 
-window.copyMarkdownResume = copyMarkdownResume;
-
-
-// Certificate Category Filter Handler
+// Certificate Filter, Search, Sort & Mobile Scroll Cue
 function initCertificateFilters() {
-  const filterBtns = document.querySelectorAll('.cert-filter-btn');
-  const cards = document.querySelectorAll('.certificate-card');
-  
-  if (!filterBtns.length || !cards.length) return;
-  
-  filterBtns.forEach(btn => {
+  const grid = document.querySelector('.certificates-grid');
+  const filterBtns = Array.from(document.querySelectorAll('.cert-filter-btn'));
+  const cards = Array.from(document.querySelectorAll('.certificate-card'));
+  if (!grid || !filterBtns.length || !cards.length) return;
+
+  const searchInput = document.getElementById('cert-search-input');
+  const searchClear = document.getElementById('cert-search-clear');
+  const sortSelect = document.getElementById('cert-sort');
+  const statusEl = document.getElementById('cert-results-status');
+  const emptyEl = document.getElementById('cert-empty-state');
+  const resetBtn = document.getElementById('cert-reset-filters');
+  const scrollWrap = document.querySelector('.cert-filter-scroll-wrap');
+  const filterContainer = document.querySelector('.cert-filter-container');
+
+  let activeFilter = 'all';
+  let searchQuery = '';
+  let sortMode = 'default';
+
+  const getTitle = (c) => c.querySelector('.certificate-title')?.textContent?.trim() || '';
+  const getOrder = (c) => Number(c.dataset.order) || 0;
+  const getYear = (c) => Number(c.dataset.year) || 0;
+  const getSearchBlob = (c) => [
+    '.certificate-title',
+    '.certificate-issuer',
+    '.certificate-date',
+    '.certificate-description',
+    '.cert-category-tag'
+  ].map((s) => c.querySelector(s)?.textContent || '').join(' ').toLowerCase();
+
+  const sortComparators = {
+    default: (a, b) => getOrder(a) - getOrder(b),
+    'year-desc': (a, b) => (getYear(b) - getYear(a)) || (getOrder(a) - getOrder(b)),
+    'year-asc': (a, b) => (getYear(a) - getYear(b)) || (getOrder(a) - getOrder(b)),
+    'title-asc': (a, b) => getTitle(a).localeCompare(getTitle(b)),
+    category: (a, b) => (a.dataset.category || '').localeCompare(b.dataset.category || '') || (getOrder(a) - getOrder(b))
+  };
+
+  function render() {
+    const sorted = [...cards].sort(sortComparators[sortMode] || sortComparators.default);
+    const frag = document.createDocumentFragment();
+    let visible = 0;
+
+    sorted.forEach((card) => {
+      const catMatch = activeFilter === 'all' || card.dataset.category === activeFilter;
+      const textMatch = !searchQuery || getSearchBlob(card).includes(searchQuery);
+      const show = catMatch && textMatch;
+      card.hidden = !show;
+      card.style.display = show ? 'flex' : 'none';
+      if (show) {
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+        visible++;
+      }
+      frag.appendChild(card);
+    });
+
+    grid.appendChild(frag);
+    if (statusEl) statusEl.textContent = `Showing ${visible} of ${cards.length} verified records`;
+    if (emptyEl) emptyEl.hidden = visible > 0;
+    if (searchClear) searchClear.hidden = !searchQuery;
+  }
+
+  filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
+      filterBtns.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-      
-      const filter = btn.dataset.filter;
-      
-      cards.forEach(card => {
-        if (filter === 'all' || card.dataset.category === filter) {
-          card.style.display = 'flex';
-          setTimeout(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-          }, 10);
-        } else {
-          card.style.display = 'none';
-        }
-      });
+      activeFilter = btn.dataset.filter || 'all';
+      btn.scrollIntoView({ inline: 'center', block: 'nearest', behavior: isReducedMotion() ? 'auto' : 'smooth' });
+      render();
     });
   });
+
+  searchInput?.addEventListener('input', () => {
+    searchQuery = searchInput.value.trim().toLowerCase();
+    render();
+  });
+
+  searchClear?.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
+    searchQuery = '';
+    render();
+    searchInput?.focus();
+  });
+
+  sortSelect?.addEventListener('change', () => {
+    sortMode = sortSelect.value || 'default';
+    render();
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    activeFilter = 'all';
+    searchQuery = '';
+    sortMode = 'default';
+    if (searchInput) searchInput.value = '';
+    if (sortSelect) sortSelect.value = 'default';
+    filterBtns.forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
+    render();
+  });
+
+  if (scrollWrap && filterContainer) {
+    const updateScrollCue = () => {
+      const left = filterContainer.scrollLeft > 4;
+      const right = filterContainer.scrollLeft + filterContainer.clientWidth < filterContainer.scrollWidth - 4;
+      scrollWrap.classList.toggle('has-scroll-left', left);
+      scrollWrap.classList.toggle('has-scroll-right', right);
+    };
+    filterContainer.addEventListener('scroll', updateScrollCue, { passive: true });
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(updateScrollCue).observe(filterContainer);
+    } else {
+      window.addEventListener('resize', updateScrollCue);
+    }
+    updateScrollCue();
+  }
+
+  render();
 }
 
 // Recruiter Floating Widget Toggle
 function initRecruiterWidget() {
-  const widget = document.getElementById('recruiter-widget') || document.getElementById('recruiter-panel');
-  const btn = document.getElementById('recruiter-widget-btn') || document.getElementById('recruiter-toggle');
+  const widget = document.getElementById('recruiter-widget');
+  const btn = document.getElementById('recruiter-widget-btn');
   if (!widget || !btn) return;
+
+  const setOpen = (open) => {
+    widget.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
 
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
-    const isOpen = widget.classList.toggle('open');
-    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    setOpen(!widget.classList.contains('open'));
   });
 
-  // Close when clicking outside
   document.addEventListener('click', (e) => {
-    if (widget.classList.contains('open') && !widget.contains(e.target)) {
-      widget.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-    }
+    if (widget.classList.contains('open') && !widget.contains(e.target)) setOpen(false);
   });
 
-  // Close on Escape
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && widget.classList.contains('open')) {
-      widget.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
+      setOpen(false);
       btn.focus();
     }
   });
 
-  // Close when any link inside is clicked
-  const links = widget.querySelectorAll('.recruiter-widget-link, .recruiter-panel-link');
-  links.forEach(link => {
-    link.addEventListener('click', () => {
-      widget.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-    });
+  widget.querySelectorAll('.recruiter-widget-link').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
   });
 }
 
-// Silky Smooth 3D Interactive Tilt & Glare for Avatar Card
+// Avatar Interactive Tilt (Fine-Pointer & Reduced-Motion Gated, Zero Idle rAF)
 function initAvatarInteractiveTilt() {
   const card = document.querySelector('.cyber-avatar-card');
   const wrapper = document.querySelector('.hero-avatar-wrapper');
   if (!card || !wrapper) return;
 
   let isHovered = false;
+  let rafId = null;
+  let leaveTimer = null;
   let targetRotX = 0;
   let targetRotY = 0;
   let currentRotX = 0;
   let currentRotY = 0;
 
-  wrapper.addEventListener('mouseenter', () => {
+  const stopTilt = () => {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  };
+
+  const renderTilt = () => {
+    if (!isHovered || document.hidden) {
+      rafId = null;
+      return;
+    }
+    currentRotX += (targetRotX - currentRotX) * 0.07;
+    currentRotY += (targetRotY - currentRotY) * 0.07;
+    card.style.transform = `perspective(1000px) rotateX(${currentRotX.toFixed(2)}deg) rotateY(${currentRotY.toFixed(2)}deg) translateY(-8px) scale3d(1.02, 1.02, 1.02)`;
+    rafId = requestAnimationFrame(renderTilt);
+  };
+
+  wrapper.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'touch') return;
+    clearTimeout(leaveTimer);
+    leaveTimer = null;
     isHovered = true;
     card.classList.add('is-tilting');
     card.style.transition = 'box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+    if (!rafId && !document.hidden) rafId = requestAnimationFrame(renderTilt);
   });
 
-  wrapper.addEventListener('mousemove', (e) => {
+  wrapper.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
     const rect = card.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-
-    // Gentle maximum 6.5-degree tilt for subtle luxury feel
-    targetRotX = ((centerY - y) / centerY) * 6.5;
-    targetRotY = ((x - centerX) / centerX) * 6.5;
-
-    // Update dynamic glare position smoothly
-    const glareX = Math.round((x / rect.width) * 100);
-    const glareY = Math.round((y / rect.height) * 100);
-    card.style.setProperty('--glare-x', `${glareX}%`);
-    card.style.setProperty('--glare-y', `${glareY}%`);
+    targetRotX = ((rect.height / 2 - y) / (rect.height / 2)) * 6.5;
+    targetRotY = ((x - rect.width / 2) / (rect.width / 2)) * 6.5;
+    card.style.setProperty('--glare-x', `${Math.round((x / rect.width) * 100)}%`);
+    card.style.setProperty('--glare-y', `${Math.round((y / rect.height) * 100)}%`);
   });
 
-  wrapper.addEventListener('mouseleave', () => {
+  wrapper.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'touch') return;
     isHovered = false;
-    targetRotX = 0;
-    targetRotY = 0;
-
-    // Smooth return transition
+    targetRotX = targetRotY = currentRotX = currentRotY = 0;
+    stopTilt();
     card.style.transition = 'transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.85s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.85s cubic-bezier(0.16, 1, 0.3, 1)';
     card.style.transform = '';
-
-    setTimeout(() => {
+    leaveTimer = setTimeout(() => {
       if (!isHovered) {
         card.classList.remove('is-tilting');
         card.style.transition = '';
@@ -936,254 +1105,152 @@ function initAvatarInteractiveTilt() {
     }, 850);
   });
 
-  function renderTilt() {
-    if (isHovered) {
-      // 0.07 lerp for silky smooth physical damping
-      currentRotX += (targetRotX - currentRotX) * 0.07;
-      currentRotY += (targetRotY - currentRotY) * 0.07;
-      card.style.transform = `perspective(1000px) rotateX(${currentRotX.toFixed(2)}deg) rotateY(${currentRotY.toFixed(2)}deg) translateY(-8px) scale3d(1.02, 1.02, 1.02)`;
-    }
-    requestAnimationFrame(renderTilt);
-  }
-  requestAnimationFrame(renderTilt);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopTilt();
+    else if (isHovered && !rafId) rafId = requestAnimationFrame(renderTilt);
+  });
 }
 
-// Unique IP Visitor Counter Engine
+// Unique IP Visitor Counter & Touch-Safe Tooltip
 async function initVisitorCounter() {
   const counterElements = document.querySelectorAll('.visitor-count');
+  const wrapper = document.getElementById('visitor-counter-wrapper');
+  const badge = document.getElementById('visitor-counter-badge');
+
+  if (wrapper && badge) {
+    const setTooltip = (open) => {
+      wrapper.classList.toggle('tooltip-open', open);
+      badge.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    badge.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setTooltip(!wrapper.classList.contains('tooltip-open'));
+    });
+    document.addEventListener('click', (e) => {
+      if (wrapper.classList.contains('tooltip-open') && !wrapper.contains(e.target)) setTooltip(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && wrapper.classList.contains('tooltip-open')) {
+        setTooltip(false);
+        badge.focus();
+      }
+    });
+  }
+
   if (!counterElements.length) return;
 
   const COUNTER_KEY = 'jyotirmaybiswas_portfolio_visitors_v1';
   const API_BASE = 'https://countapi.mileshilliard.com/api/v1';
-  const STORAGE_KEY_VISITED = 'jb_portfolio_has_visited';
-  const STORAGE_KEY_SESSION = 'jb_portfolio_session_seen';
-  const STORAGE_KEY_IP_HASH = 'jb_portfolio_ip_hash';
-  const STORAGE_KEY_LAST_COUNT = 'jb_portfolio_last_count';
+  const K_VISITED = 'jb_portfolio_has_visited';
+  const K_SESSION = 'jb_portfolio_session_seen';
+  const K_IP = 'jb_portfolio_ip_hash';
+  const K_LAST = 'jb_portfolio_last_count';
 
-  function renderCount(val) {
+  const renderCount = (val) => {
     if (!val || isNaN(val)) return;
     const num = parseInt(val, 10);
     const formatted = num.toLocaleString();
-    counterElements.forEach(el => {
-      el.innerText = formatted;
-    });
-    try {
-      localStorage.setItem(STORAGE_KEY_LAST_COUNT, num.toString());
-    } catch {}
-  }
+    counterElements.forEach((node) => { node.textContent = formatted; });
+    try { localStorage.setItem(K_LAST, num.toString()); } catch {}
+  };
 
-  // Pre-fill with last known count if available to avoid layout jump
-  const cachedCount = localStorage.getItem(STORAGE_KEY_LAST_COUNT);
-  if (cachedCount) {
-    renderCount(cachedCount);
-  }
+  let cachedCount = null;
+  try { cachedCount = localStorage.getItem(K_LAST); } catch {}
+  if (cachedCount) renderCount(cachedCount);
 
-  // Fast SHA-256 hash for IP privacy & deduplication
-  async function hashIP(ip) {
+  const hashIP = async (ip) => {
     try {
-      const msgBuffer = new TextEncoder().encode(ip.trim());
-      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 24);
+      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip.trim()));
+      return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 24);
     } catch {
       return btoa(ip).slice(0, 24);
     }
-  }
+  };
 
-  // Safe fetch with timeout
-  async function fetchWithTimeout(url, options = {}, timeoutMs = 3500) {
+  const fetchWithTimeout = async (url, options = {}, timeoutMs = 3500) => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      const response = await fetch(url, { ...options, signal: controller.signal });
+      return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
       clearTimeout(timer);
-      return response;
-    } catch (err) {
-      clearTimeout(timer);
-      throw err;
     }
-  }
+  };
 
   try {
-    const previouslyVisitedLocal = localStorage.getItem(STORAGE_KEY_VISITED) === 'true';
-    const previouslyVisitedSession = sessionStorage.getItem(STORAGE_KEY_SESSION) === 'true';
-    const storedIpHash = localStorage.getItem(STORAGE_KEY_IP_HASH);
-
-    let isReturning = previouslyVisitedLocal || previouslyVisitedSession;
+    let isReturning = false;
+    let storedIpHash = null;
+    try {
+      isReturning = localStorage.getItem(K_VISITED) === 'true' || sessionStorage.getItem(K_SESSION) === 'true';
+      storedIpHash = localStorage.getItem(K_IP);
+    } catch {}
 
     let currentIpHash = null;
     try {
       const ipRes = await fetchWithTimeout('https://api.ipify.org?format=json', { cache: 'no-store' }, 2800);
       if (ipRes.ok) {
         const ipData = await ipRes.json();
-        if (ipData && ipData.ip) {
+        if (ipData?.ip) {
           currentIpHash = await hashIP(ipData.ip);
-          if (storedIpHash && currentIpHash === storedIpHash) {
-            isReturning = true;
-          }
+          if (storedIpHash && currentIpHash === storedIpHash) isReturning = true;
         }
       }
-    } catch (ipErr) {
-      // If ipify is unreachable, fallback to browser storage flag
-    }
+    } catch {}
 
     if (isReturning) {
-      // Returning visit from the same IP/network: Read count only without incrementing
-      const getRes = await fetchWithTimeout(`${API_BASE}/get/${COUNTER_KEY}`);
-      if (getRes.ok) {
-        const data = await getRes.json();
-        renderCount(data.value);
-      }
+      const res = await fetchWithTimeout(`${API_BASE}/get/${COUNTER_KEY}`);
+      if (res.ok) renderCount((await res.json()).value);
     } else {
-      // Guard flags immediately in session & local storage to prevent duplicate increments
       try {
-        sessionStorage.setItem(STORAGE_KEY_SESSION, 'true');
-        localStorage.setItem(STORAGE_KEY_VISITED, 'true');
-        if (currentIpHash) {
-          localStorage.setItem(STORAGE_KEY_IP_HASH, currentIpHash);
-        }
+        sessionStorage.setItem(K_SESSION, 'true');
+        localStorage.setItem(K_VISITED, 'true');
+        if (currentIpHash) localStorage.setItem(K_IP, currentIpHash);
       } catch {}
-
-      // First visit from this unique IP: Increment counter by 1
       const hitRes = await fetchWithTimeout(`${API_BASE}/hit/${COUNTER_KEY}`);
       if (hitRes.ok) {
-        const data = await hitRes.json();
-        renderCount(data.value);
+        renderCount((await hitRes.json()).value);
       } else {
-        const fallbackRes = await fetchWithTimeout(`${API_BASE}/get/${COUNTER_KEY}`);
-        if (fallbackRes.ok) {
-          const fallbackData = await fallbackRes.json();
-          renderCount(fallbackData.value);
-        }
+        const fbRes = await fetchWithTimeout(`${API_BASE}/get/${COUNTER_KEY}`);
+        if (fbRes.ok) renderCount((await fbRes.json()).value);
       }
     }
-  } catch (err) {
-    // Graceful offline fallback
-    if (!cachedCount) {
-      renderCount(1);
-    }
+  } catch {
+    if (!cachedCount) renderCount(1);
   }
-
-  // Click & tap toggle support
-  const badges = document.querySelectorAll('.visitor-counter-badge');
-  badges.forEach(badge => {
-    badge.addEventListener('click', (e) => {
-      badge.classList.toggle('tooltip-open');
-    });
-  });
-
-  document.addEventListener('click', (e) => {
-    badges.forEach(badge => {
-      if (!badge.contains(e.target)) {
-        badge.classList.remove('tooltip-open');
-      }
-    });
-  });
 }
 
-// Cyber Recent Updates HUD Widget with Live GitHub Sync
+// Cyber Last Updated HUD Badge
 function initRecentUpdatesWidget() {
-  const widget = document.getElementById('recent-updates-widget');
-  const triggerBtn = document.getElementById('updates-trigger-btn');
   const headerTime = document.getElementById('header-update-time');
-  const updatesList = document.getElementById('updates-list');
+  if (!headerTime) return;
 
-  if (!widget || !triggerBtn) return;
-
-  // Toggle dropdown on click
-  triggerBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const isOpen = widget.classList.toggle('open');
-    triggerBtn.setAttribute('aria-expanded', isOpen);
-  });
-
-  // Close dropdown on outside click
-  document.addEventListener('click', (e) => {
-    if (!widget.contains(e.target) && widget.classList.contains('open')) {
-      widget.classList.remove('open');
-      triggerBtn.setAttribute('aria-expanded', 'false');
-    }
-  });
-
-  // Close on Escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && widget.classList.contains('open')) {
-      widget.classList.remove('open');
-      triggerBtn.setAttribute('aria-expanded', 'false');
-    }
-  });
-
-  // Helper: Format commit date to clean HUD timestamp
   const formatUpdateTime = (isoStr) => {
     try {
       const d = new Date(isoStr);
       if (isNaN(d.getTime())) return 'OCT 29, 2026';
-      
-      const now = new Date();
-      const diffMs = now - d;
-      const diffMins = Math.floor(diffMs / 60000);
+      const diffMins = Math.floor((Date.now() - d.getTime()) / 60000);
       const diffHours = Math.floor(diffMins / 60);
       const diffDays = Math.floor(diffHours / 24);
-
       if (diffMins < 60) return `${diffMins || 1}M AGO`;
       if (diffHours < 24) return `${diffHours}H AGO`;
       if (diffDays <= 7) return `${diffDays}D AGO`;
-
       return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase();
     } catch {
       return 'OCT 29, 2026';
     }
   };
 
-  // Helper: Escape HTML strings from GitHub commit messages
-  const sanitize = (str) => {
-    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  };
-
-  // Live GitHub commits fetch
-  fetch('https://api.github.com/repos/Jyotirmay-ai/Portfolio/commits?per_page=3')
-    .then(res => res.ok ? res.json() : null)
-    .then(commits => {
-      if (!Array.isArray(commits) || commits.length === 0) return;
-
-      const latestCommit = commits[0];
-      const latestDateStr = latestCommit?.commit?.author?.date || latestCommit?.commit?.committer?.date;
-      
-      if (headerTime && latestDateStr) {
-        headerTime.innerText = formatUpdateTime(latestDateStr);
-      }
-
-      if (updatesList) {
-        // Prepend live commits from GitHub
-        const liveItems = commits.map((item) => {
-          const rawMsg = item.commit?.message?.split('\n')[0] || 'Repository Update';
-          const msg = sanitize(rawMsg);
-          const date = new Date(item.commit?.author?.date || item.commit?.committer?.date);
-          const timeStr = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase() + 
-            ' • ' + date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false }) + ' UTC';
-          const shaShort = item.sha ? item.sha.substring(0, 7) : 'git';
-
-          return `
-            <div class="update-item" style="border-left-color: var(--neon-cyan);">
-              <div class="update-item-meta">
-                <span class="update-item-time">${timeStr}</span>
-                <span class="update-badge tag-ui">${shaShort}</span>
-              </div>
-              <div class="update-item-title">${msg}</div>
-              <div class="update-item-desc">Verified GitHub repository commit pushed to branch <code>main</code>.</div>
-            </div>
-          `;
-        }).join('');
-
-        updatesList.innerHTML = liveItems;
-      }
+  fetch('https://api.github.com/repos/Jyotirmay-ai/Portfolio/commits?per_page=1')
+    .then((res) => (res.ok ? res.json() : null))
+    .then((commits) => {
+      const latestDate = Array.isArray(commits) && (commits[0]?.commit?.author?.date || commits[0]?.commit?.committer?.date);
+      if (latestDate) headerTime.textContent = formatUpdateTime(latestDate);
     })
-    .catch(() => {
-      // Graceful offline fallback: keep the verified updates pre-rendered in HTML
-    });
+    .catch(() => {});
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initThemePicker();
   initHamburgerMenu();
   initPreloader();
   init3D();

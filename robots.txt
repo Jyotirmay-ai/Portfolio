@@ -13,9 +13,11 @@ Allow: /my_resume.pdf
 Disallow: /.git/
 Disallow: /.env*
 Disallow: /.agents/
+Disallow: /docs/
 Disallow: /node_modules/
 Disallow: /package.json
 Disallow: /package-lock.json
+Disallow: /serve.json
 Disallow: /vercel.json
 
 # Block aggressive / scrapers
@@ -24,3 +26,5 @@ Disallow: /
 
 User-agent: PetalBot
 Disallow: /
+
+Sitemap: https://www.jyotirmaybiswas.tech/sitemap.xml

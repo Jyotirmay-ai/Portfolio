@@ -14,7 +14,7 @@
   <meta property="og:title" content="Jyotirmay Biswas | AI Engineer & Data Scientist Portfolio">
   <meta property="og:description"
     content="Aspiring AI Engineer & Data Scientist specializing in RAG, vector search (SBERT, FAISS), and LLMs. Featuring interactive 3D portfolio with project simulations.">
-  <meta property="og:image" content="profile_picture.png">
+  <meta property="og:image" content="https://www.jyotirmaybiswas.tech/profile_picture.png">
   <meta property="og:site_name" content="Jyotirmay Biswas Portfolio">
   <meta property="og:locale" content="en_US">
 
@@ -24,7 +24,7 @@
   <meta name="twitter:title" content="Jyotirmay Biswas | AI Engineer & Data Scientist Portfolio">
   <meta name="twitter:description"
     content="Aspiring AI Engineer & Data Scientist specializing in RAG, vector search (SBERT, FAISS), and LLMs. Interactive 3D cyberpunk portfolio.">
-  <meta name="twitter:image" content="profile_picture.png">
+  <meta name="twitter:image" content="https://www.jyotirmaybiswas.tech/profile_picture.png">
   <meta name="twitter:creator" content="@jyotirmaybiswas">
 
   <!-- Additional SEO -->
@@ -33,43 +33,88 @@
     content="AI Engineer, Data Scientist, Machine Learning, RAG, Vector Search, FAISS, SBERT, Python, Portfolio, Jyotirmay Biswas">
   <meta name="author" content="Jyotirmay Biswas">
   <meta name="robots" content="index, follow">
-  <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://www.jyotirmaybiswas.tech/">
   <link rel="icon" type="image/jpeg" href="favicon.jpg">
   <link rel="apple-touch-icon" href="favicon.jpg">
 
-  <!-- Preconnect for performance -->
+  <!-- Preconnect & Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Orbitron:wght@400;600;700;900&family=Inter:wght@400;700&display=swap">
 
   <link rel="stylesheet" href="style.css?v=6.2">
-  
-  <!-- Vercel Web Analytics -->
-  <script>
-    window.va = window.va || function () { 
-      (window.vaq = window.vaq || []).push(arguments); 
-    };
-  </script>
-  <script defer src="/_vercel/insights/script.js"></script>
 
-  <!-- Vercel Speed Insights -->
-  <script>
-    window.si = window.si || function () { 
-      (window.siq = window.siq || []).push(arguments); 
-    };
-  </script>
+  <!-- Vercel Web Analytics & Speed Insights -->
+  <script defer src="analytics-init.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/_vercel/speed-insights/script.js"></script>
 
   <script type="module" src="main.js?v=6.2"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://www.jyotirmaybiswas.tech/#person",
+        "name": "Jyotirmay Biswas",
+        "jobTitle": "Aspiring AI Engineer & Data Scientist",
+        "url": "https://www.jyotirmaybiswas.tech/",
+        "image": "https://www.jyotirmaybiswas.tech/profile_picture.png",
+        "email": "mailto:jyotirmaybiswas.workspace@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Kolkata",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://github.com/Jyotirmay-ai",
+          "https://www.linkedin.com/in/jyotirmay-biswas"
+        ],
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Dr. Sudhir Chandra Sur Institute of Technology and Sports Complex"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "K. G. Engineering Institute"
+          }
+        ],
+        "knowsAbout": [
+          "Python",
+          "SentenceTransformers (SBERT)",
+          "FAISS Vector Indexing",
+          "RAG Architectures",
+          "TF-IDF Retrieval",
+          "Groq LLM API",
+          "Pandas",
+          "NumPy",
+          "Data Science",
+          "Machine Learning"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.jyotirmaybiswas.tech/#website",
+        "url": "https://www.jyotirmaybiswas.tech/",
+        "name": "Jyotirmay Biswas | Portfolio",
+        "author": {
+          "@id": "https://www.jyotirmaybiswas.tech/#person"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body>
 
   <!-- Preloader Overlay -->
   <div id="cyber-preloader">
+    <div class="scanline" aria-hidden="true"></div>
     <div class="preloader-frame">
       <div class="preloader-top-badge">
         <span class="sec-pulse-dot"></span>
@@ -97,14 +142,14 @@
   </div>
 
   <!-- Interactive Project & Roadmap Modal -->
-  <div id="sim-modal" class="sim-modal-overlay">
+  <div id="sim-modal" class="sim-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="sim-modal-title">
     <div class="sim-modal-card">
       <h3 id="sim-modal-title"
         style="color:var(--neon-cyan); font-family:var(--font-hud); font-size:1.1rem; margin-bottom:16px;">LIVE
         SIMULATION</h3>
       <div class="sim-output-box" id="sim-modal-output"></div>
       <div style="text-align:right;">
-        <button onclick="closeSimModal()" class="btn-cyber btn-primary" style="padding:6px 16px;">CLOSE WINDOW</button>
+        <button type="button" id="sim-modal-close" class="btn-cyber btn-primary" style="padding:6px 16px;">CLOSE WINDOW</button>
       </div>
     </div>
   </div>
@@ -127,7 +172,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>DOWNLOAD</span>
           </a>
-          <button type="button" class="btn-doc-action btn-doc-close" onclick="closeDocPreview()" title="Close Viewer (ESC)">
+          <button type="button" class="btn-doc-action btn-doc-close" title="Close Viewer (ESC)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             <span>CLOSE</span>
           </button>
@@ -139,6 +184,17 @@
           <span>INITIALIZING DOCUMENT STREAM...</span>
         </div>
         <iframe id="doc-modal-iframe" src="about:blank" title="Document Preview" class="doc-modal-iframe"></iframe>
+        <div class="doc-modal-fallback" id="doc-modal-fallback" hidden>
+          <div class="doc-modal-tag">// DIRECT DOCUMENT ACCESS</div>
+          <h4 id="doc-fallback-title" class="doc-fallback-title">Document Preview</h4>
+          <p id="doc-fallback-issuer" class="doc-fallback-issuer"></p>
+          <p class="doc-fallback-notice">Inline PDF preview is unavailable on this device or timed out. Open in a new tab or download directly.</p>
+          <div class="doc-fallback-actions">
+            <a id="doc-fallback-newtab" href="#" target="_blank" rel="noopener noreferrer" class="btn-doc-action">Open PDF in New Tab</a>
+            <a id="doc-fallback-download" href="#" download class="btn-doc-action btn-doc-download">Download PDF</a>
+            <button type="button" class="btn-doc-action" id="doc-fallback-try-embed">Try Embedded Preview</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -170,25 +226,28 @@
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#resume">Resume_HUD</a></li>
+        <li><a href="certificates">Certificates</a></li>
         <li><a href="#terminal">Terminal</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-actions">
-        <div class="status-badge" onclick="openCareerGoalModal()" title="Click to view Career Goal & Learning Roadmap">
-          <div class="pulse-dot"></div>
+        <button type="button" class="status-badge" id="career-goal-btn" aria-haspopup="dialog" title="Click to view Career Goal & Learning Roadmap">
+          <span class="pulse-dot" aria-hidden="true"></span>
           Target: AI Engineer
-        </div>
-        <div class="visitor-counter-badge" id="visitor-counter-badge" tabindex="0" role="status" aria-label="Unique Visitor Counter">
-          <span class="visitor-icon">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-              <circle cx="12" cy="12" r="3"></circle>
-            </svg>
-          </span>
-          <span class="visitor-label">VISITORS:</span>
-          <span class="visitor-count" id="visitor-count">...</span>
+        </button>
+        <div class="visitor-counter-wrapper" id="visitor-counter-wrapper">
+          <button type="button" class="visitor-counter-badge" id="visitor-counter-badge" aria-expanded="false" aria-describedby="visitor-tooltip" aria-label="Unique Visitor Counter">
+            <span class="visitor-icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </span>
+            <span class="visitor-label">VISITORS:</span>
+            <span class="visitor-count" id="visitor-count">...</span>
+          </button>
 
-          <div class="visitor-tooltip" role="tooltip">
+          <div class="visitor-tooltip" id="visitor-tooltip" role="tooltip">
             <div class="tooltip-header">
               <span class="tooltip-dot"></span>
               <span class="tooltip-title">HOW THIS COUNTER WORKS</span>
@@ -206,80 +265,8 @@
     </nav>
   </header>
 
-  <!-- Cyberpunk Recent Updates HUD Widget (Top-Right Corner) -->
-  <div class="recent-updates-widget" id="recent-updates-widget">
-    <button class="updates-trigger-btn" id="updates-trigger-btn" aria-label="Toggle Recent Updates" aria-haspopup="true" aria-expanded="false">
-      <span class="update-pulse-dot"></span>
-      <span class="update-trigger-text">
-        <span class="update-label">UPDATES</span>
-        <span class="update-sep">//</span>
-        <span class="update-timestamp" id="header-update-time">OCT 29, 2026</span>
-      </span>
-      <svg class="update-arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="6 9 12 15 18 9"></polyline>
-      </svg>
-    </button>
-
-    <!-- Dropdown Changelog Menu -->
-    <div class="updates-dropdown-menu" id="updates-dropdown-menu" role="menu" aria-label="Recent Updates Changelog">
-      <div class="updates-dropdown-header">
-        <div class="updates-header-left">
-          <span class="telemetry-live-dot"></span>
-          <span class="updates-header-title">SYSTEM CHANGELOG</span>
-        </div>
-        <span class="updates-status-tag">LIVE FEED</span>
-      </div>
-
-      <div class="updates-list" id="updates-list">
-        <div class="update-item">
-          <div class="update-item-meta">
-            <span class="update-item-time">29 OCT 2026 • 14:25 IST</span>
-            <span class="update-badge tag-ui">v5.2</span>
-          </div>
-          <div class="update-item-title">Mobile Layout & Touch UX Overhaul</div>
-          <div class="update-item-desc">Resolved viewport overflow, backdrop blur drawer, swipeable filters & touch-safe modals.</div>
-        </div>
-
-        <div class="update-item">
-          <div class="update-item-meta">
-            <span class="update-item-time">29 OCT 2026 • 13:40 IST</span>
-            <span class="update-badge tag-feat">v5.0</span>
-          </div>
-          <div class="update-item-title">Unique IP Visitor Counter Deployed</div>
-          <div class="update-item-desc">1 IP = 1 Count deduplicated traffic counter with session guards and telemetry tooltip.</div>
-        </div>
-
-        <div class="update-item">
-          <div class="update-item-meta">
-            <span class="update-item-time">28 OCT 2026 • 18:20 IST</span>
-            <span class="update-badge tag-sec">v4.0</span>
-          </div>
-          <div class="update-item-title">Enterprise Security Shield & CSP v3</div>
-          <div class="update-item-desc">Configured Content Security Policy v3, DOM XSS sanitization, anti-clickjacking & probe shielding.</div>
-        </div>
-
-        <div class="update-item">
-          <div class="update-item-meta">
-            <span class="update-item-time">27 OCT 2026 • 21:30 IST</span>
-            <span class="update-badge tag-cred">v3.0</span>
-          </div>
-          <div class="update-item-title">Verified Credentials Archive (20 Records)</div>
-          <div class="update-item-desc">Published KDSH 2026, SIH 2026, ISRO, and industry simulation credential records with in-page viewer.</div>
-        </div>
-      </div>
-
-      <div class="updates-dropdown-footer">
-        <a href="https://github.com/Jyotirmay-ai/Portfolio/commits" target="_blank" rel="noopener noreferrer" class="updates-git-link">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-          </svg>
-          <span>View Full Git Commits History →</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
   <!-- Hero Section -->
+  <main id="main-content">
   <section class="hero-section" id="about">
     <div class="hero-container">
       <div class="hero-content">
@@ -292,7 +279,7 @@
         </div>
 
         <div class="cta-group">
-          <a href="#projects" class="btn-cyber btn-primary">
+          <a href="#projects" class="btn-cyber btn-secondary">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             EXPLORE PROJECTS
           </a>
@@ -431,8 +418,6 @@
               reasoning & CSV checkpointing.</li>
           </ul>
 
-
-
           <div class="tech-stack-pills">
             <span class="tech-pill">Python</span>
             <span class="tech-pill">Pandas</span>
@@ -479,8 +464,6 @@
               life cycle wiped upon session end.</li>
           </ul>
 
-
-
           <div class="tech-stack-pills">
             <span class="tech-pill">Python</span>
             <span class="tech-pill">Flask</span>
@@ -514,7 +497,7 @@
           </div>
         </div>
         <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <button type="button" class="btn-cyber btn-primary" onclick="openDocPreview('my_resume.pdf', 'Jyotirmay Biswas — Official Resume', 'Aspiring AI Engineer & Data Scientist')" style="padding:8px 16px;">
+          <button type="button" class="btn-cyber btn-secondary js-open-doc-preview" data-doc-url="my_resume.pdf" data-doc-title="Jyotirmay Biswas — Official Resume" data-doc-issuer="Aspiring AI Engineer & Data Scientist" style="padding:8px 16px;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             PREVIEW RESUME
           </button>
@@ -531,15 +514,15 @@
         </div>
       </div>
 
-      <div class="resume-tabs">
-        <button class="tab-btn active" data-tab="tab-objective">Objective</button>
-        <button class="tab-btn" data-tab="tab-education">Education</button>
-        <button class="tab-btn" data-tab="tab-projects">Key Projects</button>
-        <button class="tab-btn" data-tab="tab-skills">Skills & Tools</button>
+      <div class="resume-tabs" role="tablist" aria-label="Resume Sections">
+        <button type="button" class="tab-btn active" id="tab-btn-objective" role="tab" aria-selected="true" aria-controls="tab-objective" tabindex="0" data-tab="tab-objective">Objective</button>
+        <button type="button" class="tab-btn" id="tab-btn-education" role="tab" aria-selected="false" aria-controls="tab-education" tabindex="-1" data-tab="tab-education">Education</button>
+        <button type="button" class="tab-btn" id="tab-btn-projects" role="tab" aria-selected="false" aria-controls="tab-projects" tabindex="-1" data-tab="tab-projects">Key Projects</button>
+        <button type="button" class="tab-btn" id="tab-btn-skills" role="tab" aria-selected="false" aria-controls="tab-skills" tabindex="-1" data-tab="tab-skills">Skills & Tools</button>
       </div>
 
       <!-- Objective Tab -->
-      <div class="tab-content active" id="tab-objective">
+      <div class="tab-content active" id="tab-objective" role="tabpanel" aria-labelledby="tab-btn-objective" tabindex="0">
         <h4 style="color:var(--neon-cyan); font-family:var(--font-hud); margin-bottom:12px;">CAREER OBJECTIVE</h4>
         <p style="color:var(--text-secondary); font-size:1rem; line-height:1.7;">
           Computer Science undergraduate actively building toward a career as an <strong>AI Engineer or Data Scientist</strong>. Driven by a deep curiosity for machine learning, data intelligence, and modern software development. Combines strong Python fundamentals with practical project experience in vector search and AI workflows, eager to contribute and grow within an engineering or data team.
@@ -547,7 +530,7 @@
       </div>
 
       <!-- Education Tab -->
-      <div class="tab-content" id="tab-education">
+      <div class="tab-content" id="tab-education" role="tabpanel" aria-labelledby="tab-btn-education" tabindex="0" hidden>
         <div class="education-item">
           <h4 style="color:#fff; font-family:var(--font-hud);">BTECH in Computer Science and Engineering</h4>
           <p style="color:var(--neon-cyan); font-family:var(--font-code); font-size:0.85rem;">Dr. Sudhir Chandra Sur
@@ -566,7 +549,7 @@
       </div>
 
       <!-- Projects Tab -->
-      <div class="tab-content" id="tab-projects">
+      <div class="tab-content" id="tab-projects" role="tabpanel" aria-labelledby="tab-btn-projects" tabindex="0" hidden>
         <div class="exp-item">
           <h4 style="color:var(--neon-cyan); font-family:var(--font-hud);">AI Candidate Ranking System
             (India-runs-AI-ML-Project)</h4>
@@ -597,7 +580,7 @@
       </div>
 
       <!-- Skills Tab -->
-      <div class="tab-content" id="tab-skills">
+      <div class="tab-content" id="tab-skills" role="tabpanel" aria-labelledby="tab-btn-skills" tabindex="0" hidden>
         <p style="color:var(--text-secondary); font-size:0.95rem; line-height:1.8;">
           <strong>Programming Languages:</strong> Python, Java (Basics)<br>
           <strong>AI/ML & Vector Search:</strong> SentenceTransformers (SBERT), FAISS Vector Search, Groq LLM API, RAG Pipelines, TF-IDF<br>
@@ -635,7 +618,7 @@
           </div>
         </div>
         <div class="cert-actions">
-          <a href="certificates/KDSH_2026_Jyotirmay_Biswas.pdf" target="_blank" class="btn-cert-view">
+          <a href="certificates/KDSH_2026_Jyotirmay_Biswas.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             View PDF
           </a>
@@ -664,7 +647,7 @@
           </div>
         </div>
         <div class="cert-actions">
-          <a href="certificates/The_Ultimate_Job_Ready_Data_Science_Course_Certificate.pdf" target="_blank" class="btn-cert-view">
+          <a href="certificates/The_Ultimate_Job_Ready_Data_Science_Course_Certificate.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             View PDF
           </a>
@@ -693,7 +676,7 @@
           </div>
         </div>
         <div class="cert-actions">
-          <a href="certificates/ISRO-2026.pdf" target="_blank" class="btn-cert-view">
+          <a href="certificates/ISRO-2026.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             View PDF
           </a>
@@ -722,7 +705,7 @@
           </div>
         </div>
         <div class="cert-actions">
-          <a href="certificates/SIH%202026%20INTERNAL%20HACKATHON.pdf" target="_blank" class="btn-cert-view">
+          <a href="certificates/SIH%202026%20INTERNAL%20HACKATHON.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             View PDF
           </a>
@@ -751,7 +734,7 @@
           </div>
         </div>
         <div class="cert-actions">
-          <a href="certificates/Deloitte%20Internship%20Certificate%20CyberSecurity.pdf" target="_blank" class="btn-cert-view">
+          <a href="certificates/Deloitte%20Internship%20Certificate%20CyberSecurity.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             View PDF
           </a>
@@ -780,7 +763,7 @@
           </div>
         </div>
         <div class="cert-actions">
-          <a href="certificates/TATA%20Cybersecurity%20Analyst%20Job%20Simulation.pdf" target="_blank" class="btn-cert-view">
+          <a href="certificates/TATA%20Cybersecurity%20Analyst%20Job%20Simulation.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             View PDF
           </a>
@@ -795,7 +778,7 @@
     <div class="certificates-actions">
       <a href="certificates" class="btn-cyber btn-primary" style="width: 100%; padding: 14px 28px; margin-top: 24px; justify-content:center;">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        View All 20 Verified Certifications & Academic Records →
+        View All 21 Verified Certifications & Academic Records →
       </a>
     </div>
   </section>
@@ -873,6 +856,7 @@
       </div>
     </div>
   </section>
+  </main>
 
   <!-- Cyberpunk Floating Recruiter Widget (Bottom-Right Corner) -->
   <div class="recruiter-widget" id="recruiter-widget">
@@ -883,7 +867,7 @@
         <span>RECRUITER TOOLS</span>
       </div>
       <div class="recruiter-widget-links">
-        <a href="my_resume.pdf" class="recruiter-widget-link" role="menuitem" onclick="event.preventDefault(); openDocPreview('my_resume.pdf', 'Jyotirmay Biswas — Official Resume', 'Aspiring AI Engineer & Data Scientist');">
+        <a href="my_resume.pdf" class="recruiter-widget-link js-open-doc-preview" data-doc-url="my_resume.pdf" data-doc-title="Jyotirmay Biswas — Official Resume" data-doc-issuer="Aspiring AI Engineer & Data Scientist" role="menuitem">
           <span class="recruiter-link-icon">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           </span>
@@ -915,6 +899,12 @@
           <span class="recruiter-link-text">Email Jyotirmay</span>
         </a>
       </div>
+      <div class="theme-picker" role="group" aria-label="HUD Theme">
+        <button type="button" class="theme-dot dot-cyber" data-theme="cyber" aria-label="Cyber theme" aria-pressed="true" title="Cyber Theme"></button>
+        <button type="button" class="theme-dot dot-matrix" data-theme="matrix" aria-label="Matrix theme" aria-pressed="false" title="Matrix Theme"></button>
+        <button type="button" class="theme-dot dot-synth" data-theme="synth" aria-label="Synth theme" aria-pressed="false" title="Synth Theme"></button>
+        <button type="button" class="theme-dot dot-ultra" data-theme="ultra" aria-label="Ultra theme" aria-pressed="false" title="Ultra Theme"></button>
+      </div>
     </div>
 
     <!-- Trigger Button -->
@@ -935,6 +925,16 @@
 
   <!-- Footer -->
   <footer>
+    <div class="recent-updates-widget" id="recent-updates-widget">
+      <div class="updates-trigger-btn">
+        <span class="update-pulse-dot"></span>
+        <span class="update-trigger-text">
+          <span class="update-label">LAST UPDATED</span>
+          <span class="update-sep">//</span>
+          <span class="update-timestamp" id="header-update-time">OCT 29, 2026</span>
+        </span>
+      </div>
+    </div>
     <p>© 2026 Jyotirmay Biswas | Aspiring AI Engineer & Data Scientist Portfolio | Built with Three.js & Modern Web
       Standards</p>
   </footer>

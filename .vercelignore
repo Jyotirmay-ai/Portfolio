@@ -1,0 +1,8 @@
+docs/
+README.md
+serve.json
+package.json
+package-lock.json
+.agents/
+node_modules/
+
