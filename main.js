@@ -22,9 +22,21 @@ const appendSegs = (parent, segs) => {
   return parent;
 };
 
-const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-const isReducedMotion = () => reducedMotionQuery.matches;
+const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const getCssVar = (name, fallback) => getComputedStyle(document.body).getPropertyValue(name).trim() || fallback;
+const store = {
+  get: (s, k, fb = null) => { try { return s.getItem(k) ?? fb; } catch { return fb; } },
+  set: (s, k, v) => { try { s.setItem(k, v); } catch {} }
+};
+
+function bindDismiss(container, isOpen, onClose, ignoreEl = null) {
+  document.addEventListener('click', (e) => {
+    if (isOpen() && !container.contains(e.target) && !ignoreEl?.contains(e.target)) onClose();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) onClose();
+  });
+}
 
 // Shared Modal Focus Trap
 let activeTrap = null;
@@ -77,9 +89,7 @@ function applyTheme(name, persist = true) {
   if (!THEMES.includes(name)) return false;
   document.body.classList.remove('theme-matrix', 'theme-synth', 'theme-ultra');
   if (name !== 'cyber') document.body.classList.add(`theme-${name}`);
-  if (persist) {
-    try { localStorage.setItem(THEME_KEY, name); } catch {}
-  }
+  if (persist) store.set(localStorage, THEME_KEY, name);
   document.querySelectorAll('.theme-picker [data-theme]').forEach((btn) => {
     btn.setAttribute('aria-pressed', btn.dataset.theme === name ? 'true' : 'false');
   });
@@ -89,8 +99,7 @@ function applyTheme(name, persist = true) {
 }
 
 function initThemePicker() {
-  let saved = 'cyber';
-  try { saved = localStorage.getItem(THEME_KEY) || 'cyber'; } catch {}
+  const saved = store.get(localStorage, THEME_KEY, 'cyber');
   applyTheme(THEMES.includes(saved) ? saved : 'cyber', false);
   document.querySelectorAll('.theme-picker [data-theme]').forEach((btn) => {
     btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
@@ -120,25 +129,15 @@ function initHamburgerMenu() {
   });
 
   document.querySelectorAll('.nav-links a').forEach((link) => link.addEventListener('click', closeMenu));
+  bindDismiss(navMenu, () => navMenu.classList.contains('open'), closeMenu, hamburger);
 
-  document.addEventListener('click', (e) => {
-    if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !hamburger.contains(e.target)) {
-      closeMenu();
-    }
-  });
-
-  const brandLogo = document.querySelector('.brand-logo');
-  brandLogo?.addEventListener('click', (e) => {
+  document.querySelector('.brand-logo')?.addEventListener('click', (e) => {
     closeMenu();
     if (!window.location.pathname.includes('certificates')) {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: isReducedMotion() ? 'auto' : 'smooth' });
       if (window.location.hash) history.pushState(null, '', window.location.pathname);
     }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && navMenu.classList.contains('open')) closeMenu();
   });
 }
 
@@ -151,10 +150,7 @@ function initPreloader() {
   const enterBtn = document.getElementById('enter-btn');
   if (!preloader || !barFill || !percentText) return;
 
-  let seen = false;
-  try { seen = sessionStorage.getItem('jb_preloader_seen') === '1'; } catch {}
-
-  if (seen || window.location.pathname.includes('certificates') || Boolean(window.location.hash) || isReducedMotion()) {
+  if (store.get(sessionStorage, 'jb_preloader_seen') === '1' || window.location.pathname.includes('certificates') || Boolean(window.location.hash) || isReducedMotion()) {
     preloader.style.display = 'none';
     preloader.classList.add('fade-out');
     document.dispatchEvent(new CustomEvent('preloader:dismissed'));
@@ -186,10 +182,12 @@ function initPreloader() {
     clearInterval(interval);
     clearTimeout(autoTimer);
     preloader.classList.add('fade-out');
-    try { sessionStorage.setItem('jb_preloader_seen', '1'); } catch {}
+    store.set(sessionStorage, 'jb_preloader_seen', '1');
     preloader.removeEventListener('click', dismiss);
     enterBtn?.removeEventListener('click', dismiss);
     window.removeEventListener('keydown', onKey);
+    const avatarWrap = document.querySelector('.hero-avatar-wrapper');
+    if (avatarWrap) { avatarWrap.style.animation = 'none'; void avatarWrap.offsetWidth; avatarWrap.style.animation = ''; }
     document.dispatchEvent(new CustomEvent('preloader:dismissed'));
   }
 
@@ -1020,21 +1018,8 @@ function initRecruiterWidget() {
     e.stopPropagation();
     setOpen(!widget.classList.contains('open'));
   });
-
-  document.addEventListener('click', (e) => {
-    if (widget.classList.contains('open') && !widget.contains(e.target)) setOpen(false);
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && widget.classList.contains('open')) {
-      setOpen(false);
-      btn.focus();
-    }
-  });
-
-  widget.querySelectorAll('.recruiter-widget-link').forEach((link) => {
-    link.addEventListener('click', () => setOpen(false));
-  });
+  bindDismiss(widget, () => widget.classList.contains('open'), () => setOpen(false));
+  widget.querySelectorAll('.recruiter-widget-link').forEach((link) => link.addEventListener('click', () => setOpen(false)));
 }
 
 // Avatar Interactive Tilt (Fine-Pointer & Reduced-Motion Gated, Zero Idle rAF)
@@ -1126,15 +1111,7 @@ async function initVisitorCounter() {
       e.stopPropagation();
       setTooltip(!wrapper.classList.contains('tooltip-open'));
     });
-    document.addEventListener('click', (e) => {
-      if (wrapper.classList.contains('tooltip-open') && !wrapper.contains(e.target)) setTooltip(false);
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && wrapper.classList.contains('tooltip-open')) {
-        setTooltip(false);
-        badge.focus();
-      }
-    });
+    bindDismiss(wrapper, () => wrapper.classList.contains('tooltip-open'), () => setTooltip(false));
   }
 
   if (!counterElements.length) return;
@@ -1151,11 +1128,10 @@ async function initVisitorCounter() {
     const num = parseInt(val, 10);
     const formatted = num.toLocaleString();
     counterElements.forEach((node) => { node.textContent = formatted; });
-    try { localStorage.setItem(K_LAST, num.toString()); } catch {}
+    store.set(localStorage, K_LAST, num.toString());
   };
 
-  let cachedCount = null;
-  try { cachedCount = localStorage.getItem(K_LAST); } catch {}
+  const cachedCount = store.get(localStorage, K_LAST);
   if (cachedCount) renderCount(cachedCount);
 
   const hashIP = async (ip) => {
@@ -1178,14 +1154,10 @@ async function initVisitorCounter() {
   };
 
   try {
-    let isReturning = false;
-    let storedIpHash = null;
-    try {
-      isReturning = localStorage.getItem(K_VISITED) === 'true' || sessionStorage.getItem(K_SESSION) === 'true';
-      storedIpHash = localStorage.getItem(K_IP);
-    } catch {}
-
+    let isReturning = store.get(localStorage, K_VISITED) === 'true' || store.get(sessionStorage, K_SESSION) === 'true';
+    const storedIpHash = store.get(localStorage, K_IP);
     let currentIpHash = null;
+
     try {
       const ipRes = await fetchWithTimeout('https://api.ipify.org?format=json', { cache: 'no-store' }, 2800);
       if (ipRes.ok) {
@@ -1197,23 +1169,16 @@ async function initVisitorCounter() {
       }
     } catch {}
 
-    if (isReturning) {
-      const res = await fetchWithTimeout(`${API_BASE}/get/${COUNTER_KEY}`);
-      if (res.ok) renderCount((await res.json()).value);
-    } else {
-      try {
-        sessionStorage.setItem(K_SESSION, 'true');
-        localStorage.setItem(K_VISITED, 'true');
-        if (currentIpHash) localStorage.setItem(K_IP, currentIpHash);
-      } catch {}
-      const hitRes = await fetchWithTimeout(`${API_BASE}/hit/${COUNTER_KEY}`);
-      if (hitRes.ok) {
-        renderCount((await hitRes.json()).value);
-      } else {
-        const fbRes = await fetchWithTimeout(`${API_BASE}/get/${COUNTER_KEY}`);
-        if (fbRes.ok) renderCount((await fbRes.json()).value);
-      }
+    if (!isReturning) {
+      store.set(sessionStorage, K_SESSION, 'true');
+      store.set(localStorage, K_VISITED, 'true');
+      if (currentIpHash) store.set(localStorage, K_IP, currentIpHash);
     }
+
+    const endpoint = isReturning ? 'get' : 'hit';
+    let res = await fetchWithTimeout(`${API_BASE}/${endpoint}/${COUNTER_KEY}`);
+    if (!res.ok && !isReturning) res = await fetchWithTimeout(`${API_BASE}/get/${COUNTER_KEY}`);
+    if (res.ok) renderCount((await res.json()).value);
   } catch {
     if (!cachedCount) renderCount(1);
   }
@@ -1249,9 +1214,71 @@ function initRecentUpdatesWidget() {
     .catch(() => {});
 }
 
+// Navbar Scroll-Spy Highlight
+function initScrollSpy() {
+  const sections = ['about', 'skills', 'projects', 'resume', 'certificates', 'terminal', 'contact']
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+  if (sections.length < 2) return;
+
+  const links = new Map();
+  document.querySelectorAll('.nav-links a').forEach((a) => {
+    const href = a.getAttribute('href') || '';
+    const key = href === 'certificates' ? 'certificates' : href.replace(/^#/, '');
+    if (key) links.set(key, a);
+  });
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+    let activeId = atBottom ? sections[sections.length - 1].id : sections[0].id;
+    if (!atBottom) {
+      const marker = window.scrollY + Math.min(220, window.innerHeight * 0.35);
+      for (const sec of sections) {
+        if (sec.offsetTop <= marker) activeId = sec.id;
+      }
+    }
+    links.forEach((a, key) => a.classList.toggle('nav-link-active', key === activeId));
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+}
+
+// Copy Email Button
+function initCopyEmail() {
+  const btn = document.getElementById('copy-email-btn');
+  const toast = document.getElementById('toast-notice');
+  if (!btn) return;
+  const label = btn.querySelector('span');
+  const email = 'jyotirmaybiswas.workspace@gmail.com';
+  let timer = null;
+
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      if (label) label.textContent = 'Copied!';
+      if (toast) {
+        toast.textContent = 'Email copied to clipboard!';
+        toast.style.display = 'block';
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          toast.style.display = 'none';
+          if (label) label.textContent = 'Copy Email Address';
+        }, 2500);
+      }
+    } catch {}
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initThemePicker();
   initHamburgerMenu();
+  initScrollSpy();
+  initCopyEmail();
   initPreloader();
   init3D();
   initSimulators();

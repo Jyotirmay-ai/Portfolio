@@ -42,7 +42,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Orbitron:wght@400;600;700;900&family=Inter:wght@400;700&display=swap">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Orbitron:wght@400;600;700;900&family=Inter:wght@400;700&display=swap">
 
   <link rel="stylesheet" href="style.css?v=6.2">
 
@@ -111,6 +112,14 @@
 </head>
 
 <body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+    </symbol>
+  </svg>
 
   <!-- Preloader Overlay -->
   <div id="cyber-preloader">
@@ -149,13 +158,15 @@
         SIMULATION</h3>
       <div class="sim-output-box" id="sim-modal-output"></div>
       <div style="text-align:right;">
-        <button type="button" id="sim-modal-close" class="btn-cyber btn-primary" style="padding:6px 16px;">CLOSE WINDOW</button>
+        <button type="button" id="sim-modal-close" class="btn-cyber btn-primary" style="padding:6px 16px;">CLOSE
+          WINDOW</button>
       </div>
     </div>
   </div>
 
   <!-- Cyber HUD Document Preview Modal -->
-  <div id="doc-preview-modal" class="doc-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
+  <div id="doc-preview-modal" class="doc-modal-overlay" role="dialog" aria-modal="true"
+    aria-labelledby="doc-modal-title">
     <div class="doc-modal-container">
       <div class="doc-modal-header">
         <div class="doc-modal-meta">
@@ -164,16 +175,27 @@
           <p id="doc-modal-issuer" class="doc-modal-issuer"></p>
         </div>
         <div class="doc-modal-actions">
-          <a id="doc-modal-newtab" href="#" target="_blank" rel="noopener noreferrer" class="btn-doc-action" title="Open in New Tab">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <a id="doc-modal-newtab" href="#" target="_blank" rel="noopener noreferrer" class="btn-doc-action"
+            title="Open in New Tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
             <span>NEW TAB</span>
           </a>
-          <a id="doc-modal-download" href="#" download class="btn-doc-action btn-doc-download" title="Download Document">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <a id="doc-modal-download" href="#" download class="btn-doc-action btn-doc-download"
+            title="Download Document">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-dl"/></svg>
             <span>DOWNLOAD</span>
           </a>
           <button type="button" class="btn-doc-action btn-doc-close" title="Close Viewer (ESC)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
             <span>CLOSE</span>
           </button>
         </div>
@@ -188,9 +210,11 @@
           <div class="doc-modal-tag">// DIRECT DOCUMENT ACCESS</div>
           <h4 id="doc-fallback-title" class="doc-fallback-title">Document Preview</h4>
           <p id="doc-fallback-issuer" class="doc-fallback-issuer"></p>
-          <p class="doc-fallback-notice">Inline PDF preview is unavailable on this device or timed out. Open in a new tab or download directly.</p>
+          <p class="doc-fallback-notice">Inline PDF preview is unavailable on this device or timed out. Open in a new
+            tab or download directly.</p>
           <div class="doc-fallback-actions">
-            <a id="doc-fallback-newtab" href="#" target="_blank" rel="noopener noreferrer" class="btn-doc-action">Open PDF in New Tab</a>
+            <a id="doc-fallback-newtab" href="#" target="_blank" rel="noopener noreferrer" class="btn-doc-action">Open
+              PDF in New Tab</a>
             <a id="doc-fallback-download" href="#" download class="btn-doc-action btn-doc-download">Download PDF</a>
             <button type="button" class="btn-doc-action" id="doc-fallback-try-embed">Try Embedded Preview</button>
           </div>
@@ -231,14 +255,17 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-actions">
-        <button type="button" class="status-badge" id="career-goal-btn" aria-haspopup="dialog" title="Click to view Career Goal & Learning Roadmap">
+        <button type="button" class="status-badge" id="career-goal-btn" aria-haspopup="dialog"
+          title="Click to view Career Goal & Learning Roadmap">
           <span class="pulse-dot" aria-hidden="true"></span>
           Target: AI Engineer
         </button>
         <div class="visitor-counter-wrapper" id="visitor-counter-wrapper">
-          <button type="button" class="visitor-counter-badge" id="visitor-counter-badge" aria-expanded="false" aria-describedby="visitor-tooltip" aria-label="Unique Visitor Counter">
+          <button type="button" class="visitor-counter-badge" id="visitor-counter-badge" aria-expanded="false"
+            aria-describedby="visitor-tooltip" aria-label="Unique Visitor Counter">
             <span class="visitor-icon" aria-hidden="true">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                 <circle cx="12" cy="12" r="3"></circle>
               </svg>
@@ -253,7 +280,9 @@
               <span class="tooltip-title">HOW THIS COUNTER WORKS</span>
             </div>
             <p class="tooltip-body">
-              This counter uses <strong>Unique IP Deduplication</strong>. When you visit from your network, your session is verified and counted once. Reopening, refreshing, or browsing other pages from the same IP will <em>not</em> inflate the count.
+              This counter uses <strong>Unique IP Deduplication</strong>. When you visit from your network, your session
+              is verified and counted once. Reopening, refreshing, or browsing other pages from the same IP will
+              <em>not</em> inflate the count.
             </p>
             <div class="tooltip-footer">
               <span class="tooltip-tag">DEDUPLICATION: ACTIVE</span>
@@ -267,595 +296,821 @@
 
   <!-- Hero Section -->
   <main id="main-content">
-  <section class="hero-section" id="about">
-    <div class="hero-container">
-      <div class="hero-content">
-        <div class="hud-tag">INITIALIZING PORTFOLIO // CAREER GOAL: AI ENGINEER & DATA SCIENTIST</div>
-        <h1 class="hero-title">JYOTIRMAY BISWAS</h1>
-        <div class="hero-subtitle">> Aspiring AI Engineer & Data Scientist</div>
+    <section class="hero-section" id="about">
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="hud-tag">INITIALIZING PORTFOLIO // CAREER GOAL: AI ENGINEER & DATA SCIENTIST</div>
+          <h1 class="hero-title">JYOTIRMAY BISWAS</h1>
+          <div class="hero-subtitle">> Aspiring AI Engineer & Data Scientist</div>
 
-        <div class="hero-description">
-          I'm a Computer Science undergraduate passionate about <strong>Artificial Intelligence, Data Science, and building intelligent software</strong>. I love turning complex data into practical solutions — whether that's exploring machine learning models, creating smart search workflows, or developing reliable backend systems. Always curious, fast to adapt, and excited to build impactful technology.
-        </div>
-
-        <div class="cta-group">
-          <a href="#projects" class="btn-cyber btn-secondary">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            EXPLORE PROJECTS
-          </a>
-          <a href="#resume" class="btn-cyber btn-secondary">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            VIEW RESUME HUD
-          </a>
-        </div>
-      </div>
-
-      <div class="hero-avatar-wrapper">
-        <div class="cyber-avatar-card">
-          <div class="avatar-corner corner-tl"></div>
-          <div class="avatar-corner corner-tr"></div>
-          <div class="avatar-corner corner-bl"></div>
-          <div class="avatar-corner corner-br"></div>
-          <div class="avatar-image-container">
-            <img src="profile_picture.png" alt="Jyotirmay Biswas - AI Engineer & Data Scientist" class="hero-avatar-img">
+          <div class="hero-description">
+            I'm a Computer Science undergraduate passionate about <strong>Artificial Intelligence, Data Science, and
+              building intelligent software</strong>. I love turning complex data into practical solutions — whether
+            that's exploring machine learning models, creating smart search workflows, or developing reliable backend
+            systems. Always curious, fast to adapt, and excited to build impactful technology.
           </div>
-          <div class="avatar-meta-bar">
-            <span>AI / ML</span> • <span>DATA SCIENCE</span> • <span>RAG</span>
+
+          <div class="cta-group">
+            <a href="#projects" class="btn-cyber btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+              EXPLORE PROJECTS
+            </a>
+            <a href="#resume" class="btn-cyber btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              VIEW RESUME HUD
+            </a>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Technical Skills Matrix -->
-  <section class="section-container" id="skills">
-    <div class="section-header">
-      <div class="hud-tag">CAPABILITIES MATRIX</div>
-      <h2 class="section-title">TECHNICAL SKILLS</h2>
-    </div>
-
-    <div class="skills-grid">
-      <!-- 1. Programming Languages -->
-      <div class="skill-card">
-        <div class="skill-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        </div>
-        <h3 class="skill-category-title">Programming Languages</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">Java (Basics)</span>
-        </div>
-      </div>
-
-      <!-- 2. AI / ML & Vector Search -->
-      <div class="skill-card">
-        <div class="skill-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
-        </div>
-        <h3 class="skill-category-title">AI / ML & Vector Search</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">SentenceTransformers (SBERT)</span>
-          <span class="skill-tag">FAISS Vector Indexing</span>
-          <span class="skill-tag">Groq LLM API (Llama 3.1)</span>
-          <span class="skill-tag">RAG Architectures</span>
-          <span class="skill-tag">TF-IDF Retrieval</span>
-        </div>
-      </div>
-
-      <!-- 3. Data Science & Analytics -->
-      <div class="skill-card">
-        <div class="skill-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
-        </div>
-        <h3 class="skill-category-title">Data Science & Analytics</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Pandas & NumPy</span>
-          <span class="skill-tag">Data Cleaning & Quality</span>
-          <span class="skill-tag">Statistical Pre-filtering</span>
-          <span class="skill-tag">Feature Processing</span>
-          <span class="skill-tag">Model Evaluation</span>
-        </div>
-      </div>
-
-      <!-- 4. Tools & OS Environment -->
-      <div class="skill-card">
-        <div class="skill-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-        </div>
-        <h3 class="skill-category-title">Tools & OS Environment</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Linux</span>
-          <span class="skill-tag">Docker</span>
-          <span class="skill-tag">Git / GitHub</span>
-          <span class="skill-tag">VS Code</span>
-          <span class="skill-tag">Claude Code</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Featured Projects Section -->
-  <section class="section-container" id="projects">
-    <div class="section-header">
-      <div class="hud-tag">FEATURED ARCHITECTURE</div>
-      <h2 class="section-title">REAL-WORLD PROJECTS</h2>
-    </div>
-
-    <div class="projects-grid">
-      <!-- Project 1 -->
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-meta">
-            <span class="project-type">Hackathon / AI-ML Project</span>
-            <span class="project-year">2026</span>
-          </div>
-          <h3 class="project-title">AI Candidate Ranking System</h3>
-        </div>
-        <div class="project-body">
-          <p class="project-desc">
-            Two-Stage Retrieval-Augmented Ranking (RAR) pipeline engineered in Python to rank 100,000 job candidates
-            using vector embeddings & LLM scoring.
-          </p>
-
-          <!-- Architecture Visualizer -->
-          <div class="arch-box">
-            <div>// PIPELINE ARCHITECTURE:</div>
-            <div class="arch-flow">
-              <span class="arch-step">100k Input</span> →
-              <span class="arch-step">Behavioral Pre-filter (-28%)</span> →
-              <span class="arch-step">TF-IDF + SBERT Embeddings</span> →
-              <span class="arch-step">FAISS Vector Index</span> →
-              <span class="arch-step">Groq Llama-3.1 Scoring</span>
+        <div class="hero-avatar-wrapper">
+          <div class="cyber-avatar-card">
+            <div class="avatar-win-bar">
+              <div class="avatar-win-dots" aria-hidden="true">
+                <span class="term-dot dot-red"></span>
+                <span class="term-dot dot-yellow"></span>
+                <span class="term-dot dot-green"></span>
+              </div>
+              <span class="avatar-active-badge">ACTIVE</span>
+            </div>
+            <div class="avatar-image-container">
+              <img src="profile_picture.png" alt="Jyotirmay Biswas - AI Engineer & Data Scientist"
+                class="hero-avatar-img">
+              <div class="avatar-overlay">
+                <div class="avatar-overlay-top">
+                  <span class="avatar-overlay-name">Jyotirmay Biswas</span>
+                  <span class="avatar-overlay-tag">B.Tech CSE '28</span>
+                </div>
+                <p class="avatar-overlay-sub">AI Engineer & Data Scientist · RAG · Vector Search · Python</p>
+              </div>
+            </div>
+            <div class="avatar-footer-bar">
+              <div class="avatar-footer-pills">
+                <span class="avatar-pill avatar-pill--accent">Python</span>
+                <span class="avatar-pill">RAG</span>
+                <span class="avatar-pill">FAISS</span>
+              </div>
+              <span class="avatar-location">Kolkata, IN</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <ul class="project-highlights">
-            <li>Designed a 2-stage RAR pipeline applying behavioral pre-filtering to cut 28% of unqualified candidates
-              before AI compute.</li>
-            <li>Built hybrid semantic search combining TF-IDF and SBERT embeddings with FAISS vector indexing to narrow
-              71,000 candidates to a top-100 shortlist.</li>
-            <li>Integrated Groq LLM API (Llama-3.1-8b-instant) to score candidates across 4 dimensions with explainable
-              reasoning & CSV checkpointing.</li>
-          </ul>
+    <!-- Technical Skills Matrix -->
+    <section class="section-container" id="skills">
+      <div class="section-header">
+        <div class="hud-tag">TECHNICAL STACK</div>
+        <h2 class="section-title">Skills &amp; Technologies</h2>
+        <p class="skills-subtitle">Grouped by engineering discipline, highlighting core competencies in Python, vector
+          search, data science, and AI/ML pipelines.</p>
+      </div>
 
-          <div class="tech-stack-pills">
-            <span class="tech-pill">Python</span>
-            <span class="tech-pill">Pandas</span>
-            <span class="tech-pill">SBERT</span>
-            <span class="tech-pill">FAISS</span>
-            <span class="tech-pill">Groq LLM API</span>
+      <!-- Primary Technical Focus Banner -->
+      <div class="skills-focus-panel">
+        <div class="skills-focus-label">
+          <span class="focus-spark" aria-hidden="true">✦</span>
+          <span>PRIMARY TECHNICAL FOCUS</span>
+        </div>
+        <div class="skills-focus-grid">
+          <div class="focus-item">
+            <div class="focus-item-title">Python</div>
+            <div class="focus-item-sub">Core AI &amp; Data Language</div>
+          </div>
+          <div class="focus-item">
+            <div class="focus-item-title">SBERT &amp; RAG</div>
+            <div class="focus-item-sub">Semantic Search &amp; Retrieval</div>
+          </div>
+          <div class="focus-item">
+            <div class="focus-item-title">FAISS Vector Index</div>
+            <div class="focus-item-sub">High-Speed Similarity Search</div>
+          </div>
+          <div class="focus-item">
+            <div class="focus-item-title">Groq LLM &amp; Pandas</div>
+            <div class="focus-item-sub">LLM Scoring &amp; Data Pipelines</div>
           </div>
         </div>
       </div>
 
-      <!-- Project 2 -->
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-meta">
-            <span class="project-type">Personal Project</span>
-            <span class="project-year">2025</span>
+      <div class="skills-grid">
+        <!-- 1. AI / ML & Vector Search -->
+        <div class="skill-card">
+          <div class="skill-card-top">
+            <h3 class="skill-category-title">AI / ML &amp; Vector Search</h3>
+            <span class="skill-dot" aria-hidden="true"></span>
           </div>
-          <h3 class="project-title">Ghost Protocol Chat</h3>
+          <p class="skill-desc">Designing semantic retrieval pipelines, vector indexes, and LLM-powered ranking
+            workflows.</p>
+          <div class="skill-tags">
+            <span class="skill-tag is-primary">SentenceTransformers (SBERT)</span>
+            <span class="skill-tag is-primary">FAISS Vector Indexing</span>
+            <span class="skill-tag is-primary">Groq LLM API (Llama 3.1)</span>
+            <span class="skill-tag is-primary">RAG Architectures</span>
+            <span class="skill-tag">TF-IDF Retrieval</span>
+          </div>
+          <div class="skill-card-footer">5 competencies listed</div>
         </div>
-        <div class="project-body">
-          <p class="project-desc">
-            Hybrid zero-trust secure messaging application combining Tor onion routing with clear-web accessibility and
-            client-side encryption.
-          </p>
 
-          <!-- Architecture Visualizer -->
-          <div class="arch-box">
-            <div>// SECURITY ARCHITECTURE:</div>
-            <div class="arch-flow">
-              <span class="arch-step">Client AES-256</span> →
-              <span class="arch-step">Ciphertext Payload</span> →
-              <span class="arch-step">Flask + Socket.IO</span> →
-              <span class="arch-step">Tor Hidden Service</span> →
-              <span class="arch-step">RAM-only Storage</span>
+        <!-- 2. Data Science & Analytics -->
+        <div class="skill-card">
+          <div class="skill-card-top">
+            <h3 class="skill-category-title">Data Science &amp; Analytics</h3>
+            <span class="skill-dot" aria-hidden="true"></span>
+          </div>
+          <p class="skill-desc">Transforming large raw datasets through statistical filtering, feature engineering, and
+            evaluation.</p>
+          <div class="skill-tags">
+            <span class="skill-tag is-primary">Pandas &amp; NumPy</span>
+            <span class="skill-tag is-primary">Data Cleaning &amp; Quality</span>
+            <span class="skill-tag">Statistical Pre-filtering</span>
+            <span class="skill-tag">Feature Processing</span>
+            <span class="skill-tag">Model Evaluation</span>
+          </div>
+          <div class="skill-card-footer">5 competencies listed</div>
+        </div>
+
+        <!-- 3. Programming Languages -->
+        <div class="skill-card">
+          <div class="skill-card-top">
+            <h3 class="skill-category-title">Programming Languages</h3>
+            <span class="skill-dot" aria-hidden="true"></span>
+          </div>
+          <p class="skill-desc">Writing clean, modular code across scripting, data processing, and object-oriented
+            systems.</p>
+          <div class="skill-tags">
+            <span class="skill-tag is-primary">Python (Primary)</span>
+            <span class="skill-tag">Java (Basics)</span>
+            <span class="skill-tag">HTML / CSS / JS</span>
+          </div>
+          <div class="skill-card-footer">3 competencies listed</div>
+        </div>
+
+        <!-- 4. Backend & Web Systems -->
+        <div class="skill-card">
+          <div class="skill-card-top">
+            <h3 class="skill-category-title">Backend &amp; Web Systems</h3>
+            <span class="skill-dot" aria-hidden="true"></span>
+          </div>
+          <p class="skill-desc">Building lightweight APIs, real-time WebSocket services, and zero-trust web
+            applications.</p>
+          <div class="skill-tags">
+            <span class="skill-tag is-primary">Python / Flask</span>
+            <span class="skill-tag is-primary">Socket.IO (WebSockets)</span>
+            <span class="skill-tag">Tor Onion Routing</span>
+            <span class="skill-tag">Client-Side AES-256</span>
+            <span class="skill-tag">Netlify / Vercel</span>
+          </div>
+          <div class="skill-card-footer">5 competencies listed</div>
+        </div>
+
+        <!-- 5. Tools & OS Environment -->
+        <div class="skill-card">
+          <div class="skill-card-top">
+            <h3 class="skill-category-title">Tools &amp; OS Environment</h3>
+            <span class="skill-dot" aria-hidden="true"></span>
+          </div>
+          <p class="skill-desc">Daily development workflows, containerization, version control, and AI-assisted
+            engineering.</p>
+          <div class="skill-tags">
+            <span class="skill-tag is-primary">Git &amp; GitHub</span>
+            <span class="skill-tag is-primary">Linux</span>
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">VS Code</span>
+            <span class="skill-tag">Claude Code</span>
+          </div>
+          <div class="skill-card-footer">5 competencies listed</div>
+        </div>
+
+        <!-- 6. Core CS Foundations -->
+        <div class="skill-card">
+          <div class="skill-card-top">
+            <h3 class="skill-category-title">Core CS Foundations</h3>
+            <span class="skill-dot" aria-hidden="true"></span>
+          </div>
+          <p class="skill-desc">Academic and practical grounding in computer science fundamentals and systems
+            architecture.</p>
+          <div class="skill-tags">
+            <span class="skill-tag is-primary">Object-Oriented Programming</span>
+            <span class="skill-tag">Operating Systems</span>
+            <span class="skill-tag">Computer Networks</span>
+            <span class="skill-tag">Systems Architecture</span>
+          </div>
+          <div class="skill-card-footer">4 competencies listed</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section class="section-container" id="projects">
+      <div class="section-header">
+        <div class="hud-tag">FEATURED ARCHITECTURE</div>
+        <h2 class="section-title">REAL-WORLD PROJECTS</h2>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-meta">
+              <span class="project-type">Hackathon / AI-ML Project</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3 class="project-title">AI Candidate Ranking System</h3>
+          </div>
+          <div class="project-body">
+            <p class="project-desc">
+              Two-stage Python pipeline that ranks 100,000 candidates using vector search and LLM scoring.
+            </p>
+
+            <!-- Architecture Visualizer -->
+            <div class="arch-box">
+              <div>// PIPELINE ARCHITECTURE:</div>
+              <div class="arch-flow">
+                <span class="arch-step">100k Input</span> →
+                <span class="arch-step">Behavioral Pre-filter (-28%)</span> →
+                <span class="arch-step">TF-IDF + SBERT Embeddings</span> →
+                <span class="arch-step">FAISS Vector Index</span> →
+                <span class="arch-step">Groq Llama-3.1 Scoring</span>
+              </div>
+            </div>
+
+            <ul class="project-highlights">
+              <li>Pre-filtered 28% of unqualified profiles before AI compute.</li>
+              <li>Combined TF-IDF, SBERT, and FAISS to shortlist the top 100 from 71k profiles.</li>
+              <li>Scored candidates across 4 dimensions using Groq Llama-3.1 with CSV checkpoints.</li>
+            </ul>
+
+            <div class="tech-stack-pills">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">Pandas</span>
+              <span class="tech-pill">SBERT</span>
+              <span class="tech-pill">FAISS</span>
+              <span class="tech-pill">Groq LLM API</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/Jyotirmay-ai/india-runs-AI-ML-Project" target="_blank"
+                rel="noopener noreferrer" class="btn-cyber btn-secondary">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+                GitHub Repo
+              </a>
+              <a href="https://www.youtube.com/watch?v=7NZ5hl_n6IU&t=41s" target="_blank" rel="noopener noreferrer"
+                class="btn-cyber btn-secondary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3" />
+                </svg>
+                Watch Demo
+              </a>
             </div>
           </div>
+        </div>
 
-          <ul class="project-highlights">
-            <li>Built a secure messaging app using Python/Flask backend and static HTML/JS frontend deployed on Netlify.
-            </li>
-            <li>Implemented client-side AES-256 encryption ensuring server only relays ciphertext for zero-trust
-              privacy.</li>
-            <li>Enabled real-time ephemeral communication via WebSockets (Socket.IO) with no database — RAM-only message
-              life cycle wiped upon session end.</li>
-          </ul>
+        <!-- Project 2 -->
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-meta">
+              <span class="project-type">Personal Project</span>
+              <span class="project-year">2025</span>
+            </div>
+            <h3 class="project-title">Ghost Protocol Chat</h3>
+          </div>
+          <div class="project-body">
+            <p class="project-desc">
+              Zero-trust ephemeral chat app combining Tor onion routing with client-side encryption.
+            </p>
 
-          <div class="tech-stack-pills">
-            <span class="tech-pill">Python</span>
-            <span class="tech-pill">Flask</span>
-            <span class="tech-pill">Socket.IO</span>
-            <span class="tech-pill">Tor Routing</span>
-            <span class="tech-pill">Ngrok</span>
-            <span class="tech-pill">AES-256</span>
+            <!-- Architecture Visualizer -->
+            <div class="arch-box">
+              <div>// SECURITY ARCHITECTURE:</div>
+              <div class="arch-flow">
+                <span class="arch-step">Client AES-256</span> →
+                <span class="arch-step">Ciphertext Payload</span> →
+                <span class="arch-step">Flask + Socket.IO</span> →
+                <span class="arch-step">Tor Hidden Service</span> →
+                <span class="arch-step">RAM-only Storage</span>
+              </div>
+            </div>
+
+            <ul class="project-highlights">
+              <li>Python/Flask backend paired with a static Netlify frontend.</li>
+              <li>Browser-side AES-256 encryption so the server relays only ciphertext.</li>
+              <li>Real-time Socket.IO messaging stored in RAM and wiped on exit.</li>
+            </ul>
+
+            <div class="tech-stack-pills">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">Flask</span>
+              <span class="tech-pill">Socket.IO</span>
+              <span class="tech-pill">Tor Routing</span>
+              <span class="tech-pill">Ngrok</span>
+              <span class="tech-pill">AES-256</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/Jyotirmay-ai/Onion-Chat-Project" target="_blank" rel="noopener noreferrer"
+                class="btn-cyber btn-secondary">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+                GitHub Repo
+              </a>
+              <a href="https://securechatproject.netlify.app/" target="_blank" rel="noopener noreferrer"
+                class="btn-cyber btn-secondary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+                Live Demo
+              </a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Interactive Resume HUD Section -->
-  <section class="section-container" id="resume">
-    <div class="section-header">
-      <div class="hud-tag">DOCUMENT HUD</div>
-      <h2 class="section-title">INTERACTIVE RESUME</h2>
-    </div>
+    <!-- Interactive Resume HUD Section -->
+    <section class="section-container" id="resume">
+      <div class="section-header">
+        <div class="hud-tag">DOCUMENT HUD</div>
+        <h2 class="section-title">INTERACTIVE RESUME</h2>
+      </div>
 
-    <div class="resume-hud">
-      <div class="resume-header">
-        <div style="display:flex; align-items:center; gap:16px;">
-          <img src="profile_picture.png" alt="Jyotirmay Biswas" class="resume-avatar-thumb">
+      <div class="resume-hud">
+        <div class="resume-header">
+          <div style="display:flex; align-items:center; gap:16px;">
+            <img src="profile_picture.png" alt="Jyotirmay Biswas" class="resume-avatar-thumb">
+            <div>
+              <h3 style="color:#fff; font-family:var(--font-hud); font-size:1.4rem;">JYOTIRMAY BISWAS</h3>
+              <p style="color:var(--neon-cyan); font-family:var(--font-hud); font-size:0.9rem; margin-top:2px;">CAREER
+                GOAL:
+                ASPIRING AI ENGINEER & DATA SCIENTIST</p>
+              <p style="color:var(--text-secondary); font-family:var(--font-code); font-size:0.85rem; margin-top:4px;">
+                Kolkata, India | jyotirmaybiswas.workspace@gmail.com | +91 8017760704</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button type="button" class="btn-cyber btn-secondary js-open-doc-preview" data-doc-url="my_resume.pdf"
+              data-doc-title="Jyotirmay Biswas — Official Resume"
+              data-doc-issuer="Aspiring AI Engineer & Data Scientist" style="padding:8px 16px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-eye"/></svg>
+              PREVIEW RESUME
+            </button>
+            <a href="my_resume.pdf" download class="btn-cyber btn-secondary" style="padding:8px 16px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-dl"/></svg>
+              DOWNLOAD RESUME PDF
+            </a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=jyotirmaybiswas.workspace@gmail.com&su=Connecting%20with%20Jyotirmay%20Biswas"
+              target="_blank" rel="noopener noreferrer" class="btn-cyber btn-secondary" style="padding:8px 16px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              CONTACT EMAIL
+            </a>
+          </div>
+        </div>
+
+        <div class="resume-tabs" role="tablist" aria-label="Resume Sections">
+          <button type="button" class="tab-btn active" id="tab-btn-objective" role="tab" aria-selected="true"
+            aria-controls="tab-objective" tabindex="0" data-tab="tab-objective">Objective</button>
+          <button type="button" class="tab-btn" id="tab-btn-education" role="tab" aria-selected="false"
+            aria-controls="tab-education" tabindex="-1" data-tab="tab-education">Education</button>
+          <button type="button" class="tab-btn" id="tab-btn-projects" role="tab" aria-selected="false"
+            aria-controls="tab-projects" tabindex="-1" data-tab="tab-projects">Key Projects</button>
+          <button type="button" class="tab-btn" id="tab-btn-skills" role="tab" aria-selected="false"
+            aria-controls="tab-skills" tabindex="-1" data-tab="tab-skills">Skills & Tools</button>
+        </div>
+
+        <!-- Objective Tab -->
+        <div class="tab-content active" id="tab-objective" role="tabpanel" aria-labelledby="tab-btn-objective"
+          tabindex="0">
+          <h4 style="color:var(--neon-cyan); font-family:var(--font-hud); margin-bottom:12px;">CAREER OBJECTIVE</h4>
+          <p style="color:var(--text-secondary); font-size:1rem; line-height:1.7;">
+            Computer Science undergraduate actively building toward a career as an <strong>AI Engineer or Data
+              Scientist</strong>. Driven by a deep curiosity for machine learning, data intelligence, and modern
+            software development. Combines strong Python fundamentals with practical project experience in vector search
+            and AI workflows, eager to contribute and grow within an engineering or data team.
+          </p>
+        </div>
+
+        <!-- Education Tab -->
+        <div class="tab-content" id="tab-education" role="tabpanel" aria-labelledby="tab-btn-education" tabindex="0"
+          hidden>
+          <div class="education-item">
+            <h4 style="color:#fff; font-family:var(--font-hud);">BTECH in Computer Science and Engineering</h4>
+            <p style="color:var(--neon-cyan); font-family:var(--font-code); font-size:0.85rem;">Dr. Sudhir Chandra Sur
+              Institute of Technology and Sports Complex | Expected Graduation: 2028 | Kolkata, India</p>
+            <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:8px;">
+              <strong>Relevant Coursework:</strong> Object-Oriented Programming, Systems, Operating Systems, Computer
+              Networks
+            </p>
+          </div>
+
+          <div class="education-item" style="border:none;">
+            <h4 style="color:#fff; font-family:var(--font-hud);">Diploma in Computer Science and Technology</h4>
+            <p style="color:var(--neon-cyan); font-family:var(--font-code); font-size:0.85rem;">State Board | K. G.
+              Engineering Institute | Year of Passing: 2025</p>
+          </div>
+        </div>
+
+        <!-- Projects Tab -->
+        <div class="tab-content" id="tab-projects" role="tabpanel" aria-labelledby="tab-btn-projects" tabindex="0"
+          hidden>
+          <div class="exp-item">
+            <h4 style="color:var(--neon-cyan); font-family:var(--font-hud);">AI Candidate Ranking System
+              (India-runs-AI-ML-Project)</h4>
+            <p style="color:var(--text-muted); font-family:var(--font-code); font-size:0.8rem;">2026 | Hackathon Project
+              /
+              AI-ML Project</p>
+            <ul style="color:var(--text-secondary); margin-top:8px; padding-left:20px; font-size:0.9rem;">
+              <li>Designed a two-stage Retrieval-Augmented Ranking (RAR) pipeline in Python to rank 100,000 job
+                candidates, applying behavioral pre-filtering to remove 28% of unqualified candidates before AI compute.
+              </li>
+              <li>Built a hybrid semantic search combining TF-IDF and SBERT embeddings with FAISS vector indexing,
+                narrowing 71,000 candidates down to a top-100 shortlist.</li>
+              <li>Integrated the Groq LLM API (Llama-3.1-8b-instant) to score shortlisted candidates on four dimensions
+                with explainable reasoning.</li>
+            </ul>
+          </div>
+
+          <div class="exp-item" style="border:none;">
+            <h4 style="color:var(--neon-cyan); font-family:var(--font-hud);">Ghost Protocol Chat (Onion-Chat-Project)
+            </h4>
+            <p style="color:var(--text-muted); font-family:var(--font-code); font-size:0.8rem;">2025 | Personal Project
+            </p>
+            <ul style="color:var(--text-secondary); margin-top:8px; padding-left:20px; font-size:0.9rem;">
+              <li>Built a hybrid secure messaging application combining Tor onion routing with clear-web accessibility,
+                using Python/Flask backend and static HTML/JS frontend deployed on Netlify.</li>
+              <li>Implemented client-side AES-256 encryption ensuring server only relays ciphertext.</li>
+              <li>Enabled real-time, ephemeral communication via WebSockets (Socket.IO) with no database (RAM only).
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Skills Tab -->
+        <div class="tab-content" id="tab-skills" role="tabpanel" aria-labelledby="tab-btn-skills" tabindex="0" hidden>
+          <p style="color:var(--text-secondary); font-size:0.95rem; line-height:1.8;">
+            <strong>Programming Languages:</strong> Python, Java (Basics)<br>
+            <strong>AI/ML & Vector Search:</strong> SentenceTransformers (SBERT), FAISS Vector Search, Groq LLM API, RAG
+            Pipelines, TF-IDF<br>
+            <strong>Data Science & Analytics:</strong> Pandas, NumPy, Data Cleaning & Quality, Statistical
+            Pre-filtering, Feature Processing, Model Evaluation<br>
+            <strong>Tools & OS Environment:</strong> Linux, Docker, Git / GitHub, VS Code, Claude Code<br>
+            <strong>Core CS Concepts:</strong> Object-Oriented Programming, Computer Networks, Operating Systems
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section class="section-container" id="certificates">
+      <div class="section-header">
+        <div class="hud-tag">CERTIFICATIONS</div>
+        <h2 class="section-title">PROFESSIONAL CERTIFICATIONS</h2>
+      </div>
+
+      <div class="certificates-grid">
+        <div class="certificate-card">
           <div>
-            <h3 style="color:#fff; font-family:var(--font-hud); font-size:1.4rem;">JYOTIRMAY BISWAS</h3>
-            <p style="color:var(--neon-cyan); font-family:var(--font-hud); font-size:0.9rem; margin-top:2px;">CAREER GOAL:
-              ASPIRING AI ENGINEER & DATA SCIENTIST</p>
-            <p style="color:var(--text-secondary); font-family:var(--font-code); font-size:0.85rem; margin-top:4px;">
-              Kolkata, India | jyotirmaybiswas.workspace@gmail.com | +91 8017760704</p>
+            <span class="cert-category-tag tag-academic">ACADEMIC DEGREE</span>
+            <div class="certificate-header">
+              <div class="certificate-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                </svg>
+              </div>
+              <div class="certificate-title-wrap">
+                <h3 class="certificate-title">B.Tech CSE Grade Records</h3>
+                <p class="certificate-issuer">SurTech / AUTONOMOUS (West Bengal)</p>
+                <p class="certificate-date">2025-2026 | 3rd & 4th Semesters</p>
+              </div>
+            </div>
+            <div class="certificate-description">
+              Official university semester performance transcripts covering Computer Science and Engineering coursework,
+              algorithms, and core systems.
+            </div>
+          </div>
+          <div class="cert-actions">
+            <a href="certificates/Btech_3rd_and_4th.pdf" target="_blank" rel="noopener noreferrer"
+              class="btn-cert-view">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-eye"/></svg>
+              View PDF
+            </a>
+            <a href="certificates/Btech_3rd_and_4th.pdf" download class="btn-cert-download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-dl"/></svg>
+              Download
+            </a>
           </div>
         </div>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <button type="button" class="btn-cyber btn-secondary js-open-doc-preview" data-doc-url="my_resume.pdf" data-doc-title="Jyotirmay Biswas — Official Resume" data-doc-issuer="Aspiring AI Engineer & Data Scientist" style="padding:8px 16px;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            PREVIEW RESUME
-          </button>
-          <a href="my_resume.pdf" download class="btn-cyber btn-secondary" style="padding:8px 16px;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            DOWNLOAD RESUME PDF
-          </a>
+
+        <div class="certificate-card">
+          <div>
+            <span class="cert-category-tag tag-academic">DIPLOMA DEGREE</span>
+            <div class="certificate-header">
+              <div class="certificate-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+              </div>
+              <div class="certificate-title-wrap">
+                <h3 class="certificate-title">Diploma in CST (Final Result)</h3>
+                <p class="certificate-issuer">K.G. Engineering Institute / State Board</p>
+                <p class="certificate-date">2022-2025 | Completed Diploma</p>
+              </div>
+            </div>
+            <div class="certificate-description">
+              Official final completion diploma record in Computer Science & Technology with foundational systems,
+              programming, and web engineering.
+            </div>
+          </div>
+          <div class="cert-actions">
+            <a href="certificates/Diploma%20Final%20Result.pdf" target="_blank" rel="noopener noreferrer"
+              class="btn-cert-view">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-eye"/></svg>
+              View PDF
+            </a>
+            <a href="certificates/Diploma%20Final%20Result.pdf" download class="btn-cert-download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-dl"/></svg>
+              Download
+            </a>
+          </div>
+        </div>
+
+        <div class="certificate-card">
+          <div>
+            <span class="cert-category-tag tag-academic">ACADEMIC FOUNDATION</span>
+            <div class="certificate-header">
+              <div class="certificate-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+              </div>
+              <div class="certificate-title-wrap">
+                <h3 class="certificate-title">Secondary Board Examination (Class 10)</h3>
+                <p class="certificate-issuer">State Board of Secondary Education</p>
+                <p class="certificate-date">2020 (Completed)</p>
+              </div>
+            </div>
+            <div class="certificate-description">
+              Foundational secondary education completion certificate with strong academic performance in mathematics,
+              science, and computing.
+            </div>
+          </div>
+          <div class="cert-actions">
+            <a href="certificates/Class%2010.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-eye"/></svg>
+              View PDF
+            </a>
+            <a href="certificates/Class%2010.pdf" download class="btn-cert-download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-dl"/></svg>
+              Download
+            </a>
+          </div>
+        </div>
+
+        <div class="certificate-card">
+          <div>
+            <span class="cert-category-tag tag-ds">AI & DATA SCIENCE</span>
+            <div class="certificate-header">
+              <div class="certificate-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                  <path d="M4 22h16" />
+                  <path d="M10 14.66V17c0 .55-.45 1-1 1H7v4h10v-4h-2c-.55 0-1-.45-1-1v-2.34" />
+                  <path d="M18 4H6v7a6 6 0 0 0 12 0V4z" />
+                </svg>
+              </div>
+              <div class="certificate-title-wrap">
+                <h3 class="certificate-title">Kharagpur Data Science Hackathon (KDSH 2026)</h3>
+                <p class="certificate-issuer">IIT Kharagpur (KDSS)</p>
+                <p class="certificate-date">2026 | National Hackathon</p>
+              </div>
+            </div>
+            <div class="certificate-description">
+              Competed in premier data science challenges organized by Kharagpur Data Science Society, analyzing
+              multi-dimensional datasets with advanced predictive modeling.
+            </div>
+          </div>
+
+          <div class="cert-actions">
+            <a href="certificates/KDSH_2026_Jyotirmay_Biswas.pdf" target="_blank" rel="noopener noreferrer"
+              class="btn-cert-view">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-eye"/></svg>
+              View PDF
+            </a>
+            <a href="certificates/KDSH_2026_Jyotirmay_Biswas.pdf" download class="btn-cert-download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-dl"/></svg>
+              Download
+            </a>
+          </div>
+        </div>
+
+        <div class="certificate-card">
+          <div>
+            <span class="cert-category-tag tag-ds">AI & DATA SCIENCE</span>
+            <div class="certificate-header">
+              <div class="certificate-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10" />
+                  <line x1="12" y1="20" x2="12" y2="4" />
+                  <line x1="6" y1="20" x2="6" y2="14" />
+                  <line x1="2" y1="20" x2="22" y2="20" />
+                </svg>
+              </div>
+              <div class="certificate-title-wrap">
+                <h3 class="certificate-title">IBM Datathon 2026</h3>
+                <p class="certificate-issuer">IBM</p>
+                <p class="certificate-date">2026 | National Datathon</p>
+              </div>
+            </div>
+            <div class="certificate-description">
+              Competed in IBM's national datathon challenge applying data science, machine learning, and analytical
+              problem-solving to real-world enterprise datasets.
+            </div>
+          </div>
+          <div class="cert-actions">
+            <a href="certificates/IBM%20Datathon%202026%20Participation%20Certificate%20Jyotirmay%20Biswas.pdf"
+              target="_blank" rel="noopener noreferrer" class="btn-cert-view">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-eye"/></svg>
+              View PDF
+            </a>
+            <a href="certificates/IBM%20Datathon%202026%20Participation%20Certificate%20Jyotirmay%20Biswas.pdf" download
+              class="btn-cert-download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-dl"/></svg>
+              Download
+            </a>
+          </div>
+        </div>
+
+        <div class="certificate-card">
+          <div>
+            <span class="cert-category-tag tag-hackathon">NATIONAL HACKATHON</span>
+            <div class="certificate-header">
+              <div class="certificate-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M9 18h6" />
+                  <path d="M10 22h4" />
+                  <path
+                    d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5z" />
+                </svg>
+              </div>
+              <div class="certificate-title-wrap">
+                <h3 class="certificate-title">Smart India Hackathon (SIH 2026)</h3>
+                <p class="certificate-issuer">Ministry of Education's Innovation Cell</p>
+                <p class="certificate-date">2026 | Internal Hackathon</p>
+              </div>
+            </div>
+            <div class="certificate-description">
+              Selected in premier internal hackathon evaluating national real-world problem statements, software
+              innovation, and scalable architecture design.
+            </div>
+          </div>
+          <div class="cert-actions">
+            <a href="certificates/SIH%202026%20INTERNAL%20HACKATHON.pdf" target="_blank" rel="noopener noreferrer"
+              class="btn-cert-view">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-eye"/></svg>
+              View PDF
+            </a>
+            <a href="certificates/SIH%202026%20INTERNAL%20HACKATHON.pdf" download class="btn-cert-download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-dl"/></svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="certificates-actions">
+        <a href="certificates" class="btn-cyber btn-primary"
+          style="width: 100%; padding: 14px 28px; margin-top: 24px; justify-content:center;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+          </svg>
+          View All 21 Verified Certifications & Academic Records →
+        </a>
+      </div>
+    </section>
+
+    <!-- Interactive CLI Terminal Section -->
+    <section class="section-container" id="terminal">
+      <div class="section-header">
+        <div class="hud-tag">COMMAND INTERFACE</div>
+        <h2 class="section-title">CYBER TERMINAL WIDGET</h2>
+      </div>
+
+      <div class="terminal-card">
+        <div class="terminal-header">
+          <div class="term-dot dot-red"></div>
+          <div class="term-dot dot-yellow"></div>
+          <div class="term-dot dot-green"></div>
+          <span class="term-title">jyotirmay@portfolio-hud:~ (bash)</span>
+        </div>
+        <div class="terminal-body" id="terminal-body">
+          <div class="terminal-line" style="color:var(--neon-cyan)">System loaded successfully. Welcome to Jyotirmay
+            Biswas's interactive CLI.</div>
+          <div class="terminal-line">Type <span style="color:var(--neon-green)">help</span> to see available commands.
+            Try
+            typing <span style="color:var(--neon-green)">goal</span> or <span
+              style="color:var(--neon-green)">matrix</span>.</div>
+        </div>
+        <div style="padding:12px 20px; background:#070b14; border-top:1px solid rgba(0,240,255,0.15);">
+          <div class="terminal-input-wrapper">
+            <span class="terminal-prompt">jyotirmay@portfolio-hud:~$</span>
+            <input type="text" id="terminal-input" class="terminal-input"
+              placeholder="Type a command (e.g. goal, matrix, bio, skills, projects, help)..." autocomplete="on">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-container" id="contact">
+      <div class="contact-header">
+        <div class="hud-tag">GET IN TOUCH</div>
+        <h2 class="section-title contact-title">Have something interesting to build?</h2>
+        <p class="contact-sub">I'm always excited to connect with teams building impactful AI/ML systems, solving data
+          challenges, and exploring entry-level or internship roles.</p>
+      </div>
+
+      <div class="contact-card contact-hub">
+        <div class="contact-status">
+          <span class="pulse-dot"></span>
+          <span>Open to AI / ML &amp; Data Science · Entry-Level &amp; Internship · Remote &amp; On-Site</span>
+        </div>
+        <p class="contact-email">jyotirmaybiswas.workspace@gmail.com</p>
+        <div class="contact-actions">
           <a href="https://mail.google.com/mail/?view=cm&fs=1&to=jyotirmaybiswas.workspace@gmail.com&su=Connecting%20with%20Jyotirmay%20Biswas"
-            target="_blank" rel="noopener noreferrer" class="btn-cyber btn-secondary"
-            style="padding:8px 16px;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            CONTACT EMAIL
+            target="_blank" rel="noopener noreferrer" class="btn-cyber btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            Send an Email
           </a>
+          <button type="button" id="copy-email-btn" class="btn-cyber btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span>Copy Email Address</span>
+          </button>
         </div>
       </div>
 
-      <div class="resume-tabs" role="tablist" aria-label="Resume Sections">
-        <button type="button" class="tab-btn active" id="tab-btn-objective" role="tab" aria-selected="true" aria-controls="tab-objective" tabindex="0" data-tab="tab-objective">Objective</button>
-        <button type="button" class="tab-btn" id="tab-btn-education" role="tab" aria-selected="false" aria-controls="tab-education" tabindex="-1" data-tab="tab-education">Education</button>
-        <button type="button" class="tab-btn" id="tab-btn-projects" role="tab" aria-selected="false" aria-controls="tab-projects" tabindex="-1" data-tab="tab-projects">Key Projects</button>
-        <button type="button" class="tab-btn" id="tab-btn-skills" role="tab" aria-selected="false" aria-controls="tab-skills" tabindex="-1" data-tab="tab-skills">Skills & Tools</button>
+      <div class="contact-links-grid">
+        <a href="https://github.com/Jyotirmay-ai" target="_blank" rel="noopener noreferrer" class="contact-mini-card">
+          <span class="contact-mini-label">GitHub</span>
+          <span class="contact-mini-val">github.com/Jyotirmay-ai</span>
+          <span class="contact-mini-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="https://www.linkedin.com/in/jyotirmay-biswas" target="_blank" rel="noopener noreferrer"
+          class="contact-mini-card">
+          <span class="contact-mini-label">LinkedIn</span>
+          <span class="contact-mini-val">linkedin.com/in/jyotirmay-biswas</span>
+          <span class="contact-mini-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="mailto:jyotirmaybiswas.workspace@gmail.com" class="contact-mini-card">
+          <span class="contact-mini-label">Email</span>
+          <span class="contact-mini-val">jyotirmaybiswas.workspace@gmail.com</span>
+          <span class="contact-mini-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="tel:+918017760704" class="contact-mini-card">
+          <span class="contact-mini-label">Phone</span>
+          <span class="contact-mini-val">+91 8017760704</span>
+          <span class="contact-mini-arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
-
-      <!-- Objective Tab -->
-      <div class="tab-content active" id="tab-objective" role="tabpanel" aria-labelledby="tab-btn-objective" tabindex="0">
-        <h4 style="color:var(--neon-cyan); font-family:var(--font-hud); margin-bottom:12px;">CAREER OBJECTIVE</h4>
-        <p style="color:var(--text-secondary); font-size:1rem; line-height:1.7;">
-          Computer Science undergraduate actively building toward a career as an <strong>AI Engineer or Data Scientist</strong>. Driven by a deep curiosity for machine learning, data intelligence, and modern software development. Combines strong Python fundamentals with practical project experience in vector search and AI workflows, eager to contribute and grow within an engineering or data team.
-        </p>
-      </div>
-
-      <!-- Education Tab -->
-      <div class="tab-content" id="tab-education" role="tabpanel" aria-labelledby="tab-btn-education" tabindex="0" hidden>
-        <div class="education-item">
-          <h4 style="color:#fff; font-family:var(--font-hud);">BTECH in Computer Science and Engineering</h4>
-          <p style="color:var(--neon-cyan); font-family:var(--font-code); font-size:0.85rem;">Dr. Sudhir Chandra Sur
-            Institute of Technology and Sports Complex | Expected Graduation: 2028 | Kolkata, India</p>
-          <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:8px;">
-            <strong>Relevant Coursework:</strong> Object-Oriented Programming, Systems, Operating Systems, Computer
-            Networks
-          </p>
-        </div>
-
-        <div class="education-item" style="border:none;">
-          <h4 style="color:#fff; font-family:var(--font-hud);">Diploma in Computer Science and Technology</h4>
-          <p style="color:var(--neon-cyan); font-family:var(--font-code); font-size:0.85rem;">State Board | K. G.
-            Engineering Institute | Year of Passing: 2025</p>
-        </div>
-      </div>
-
-      <!-- Projects Tab -->
-      <div class="tab-content" id="tab-projects" role="tabpanel" aria-labelledby="tab-btn-projects" tabindex="0" hidden>
-        <div class="exp-item">
-          <h4 style="color:var(--neon-cyan); font-family:var(--font-hud);">AI Candidate Ranking System
-            (India-runs-AI-ML-Project)</h4>
-          <p style="color:var(--text-muted); font-family:var(--font-code); font-size:0.8rem;">2026 | Hackathon Project /
-            AI-ML Project</p>
-          <ul style="color:var(--text-secondary); margin-top:8px; padding-left:20px; font-size:0.9rem;">
-            <li>Designed a two-stage Retrieval-Augmented Ranking (RAR) pipeline in Python to rank 100,000 job
-              candidates, applying behavioral pre-filtering to remove 28% of unqualified candidates before AI compute.
-            </li>
-            <li>Built a hybrid semantic search combining TF-IDF and SBERT embeddings with FAISS vector indexing,
-              narrowing 71,000 candidates down to a top-100 shortlist.</li>
-            <li>Integrated the Groq LLM API (Llama-3.1-8b-instant) to score shortlisted candidates on four dimensions
-              with explainable reasoning.</li>
-          </ul>
-        </div>
-
-        <div class="exp-item" style="border:none;">
-          <h4 style="color:var(--neon-cyan); font-family:var(--font-hud);">Ghost Protocol Chat (Onion-Chat-Project)</h4>
-          <p style="color:var(--text-muted); font-family:var(--font-code); font-size:0.8rem;">2025 | Personal Project
-          </p>
-          <ul style="color:var(--text-secondary); margin-top:8px; padding-left:20px; font-size:0.9rem;">
-            <li>Built a hybrid secure messaging application combining Tor onion routing with clear-web accessibility,
-              using Python/Flask backend and static HTML/JS frontend deployed on Netlify.</li>
-            <li>Implemented client-side AES-256 encryption ensuring server only relays ciphertext.</li>
-            <li>Enabled real-time, ephemeral communication via WebSockets (Socket.IO) with no database (RAM only).</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Skills Tab -->
-      <div class="tab-content" id="tab-skills" role="tabpanel" aria-labelledby="tab-btn-skills" tabindex="0" hidden>
-        <p style="color:var(--text-secondary); font-size:0.95rem; line-height:1.8;">
-          <strong>Programming Languages:</strong> Python, Java (Basics)<br>
-          <strong>AI/ML & Vector Search:</strong> SentenceTransformers (SBERT), FAISS Vector Search, Groq LLM API, RAG Pipelines, TF-IDF<br>
-          <strong>Data Science & Analytics:</strong> Pandas, NumPy, Data Cleaning & Quality, Statistical Pre-filtering, Feature Processing, Model Evaluation<br>
-          <strong>Tools & OS Environment:</strong> Linux, Docker, Git / GitHub, VS Code, Claude Code<br>
-          <strong>Core CS Concepts:</strong> Object-Oriented Programming, Computer Networks, Operating Systems
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Certificates Section -->
-  <section class="section-container" id="certificates">
-    <div class="section-header">
-      <div class="hud-tag">CERTIFICATIONS</div>
-      <h2 class="section-title">PROFESSIONAL CERTIFICATIONS</h2>
-    </div>
-
-    <div class="certificates-grid">
-      <div class="certificate-card">
-        <div>
-          <span class="cert-category-tag tag-ds">AI & DATA SCIENCE</span>
-          <div class="certificate-header">
-            <div class="certificate-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.45 1-1 1H7v4h10v-4h-2c-.55 0-1-.45-1-1v-2.34"/><path d="M18 4H6v7a6 6 0 0 0 12 0V4z"/></svg>
-            </div>
-            <div class="certificate-title-wrap">
-              <h3 class="certificate-title">Kharagpur Data Science Hackathon (KDSH 2026)</h3>
-              <p class="certificate-issuer">IIT Kharagpur (KDSS)</p>
-              <p class="certificate-date">2026 | National Hackathon</p>
-            </div>
-          </div>
-          <div class="certificate-description">
-            Competed in premier data science challenges organized by Kharagpur Data Science Society, analyzing multi-dimensional datasets with advanced predictive modeling.
-          </div>
-        </div>
-        <div class="cert-actions">
-          <a href="certificates/KDSH_2026_Jyotirmay_Biswas.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            View PDF
-          </a>
-          <a href="certificates/KDSH_2026_Jyotirmay_Biswas.pdf" download class="btn-cert-download">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download
-          </a>
-        </div>
-      </div>
-
-      <div class="certificate-card">
-        <div>
-          <span class="cert-category-tag tag-ds">DATA SCIENCE COURSE</span>
-          <div class="certificate-header">
-            <div class="certificate-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
-            </div>
-            <div class="certificate-title-wrap">
-              <h3 class="certificate-title">The Ultimate Job Ready Data Science Course</h3>
-              <p class="certificate-issuer">Comprehensive Industry Certification</p>
-              <p class="certificate-date">2026 | Professional Specialization</p>
-            </div>
-          </div>
-          <div class="certificate-description">
-            Extensive professional training in Python, Pandas, statistical modeling, Exploratory Data Analysis (EDA), feature engineering, and real-world ML deployment.
-          </div>
-        </div>
-        <div class="cert-actions">
-          <a href="certificates/The_Ultimate_Job_Ready_Data_Science_Course_Certificate.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            View PDF
-          </a>
-          <a href="certificates/The_Ultimate_Job_Ready_Data_Science_Course_Certificate.pdf" download class="btn-cert-download">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download
-          </a>
-        </div>
-      </div>
-
-      <div class="certificate-card">
-        <div>
-          <span class="cert-category-tag tag-science">SPACE COMPUTING</span>
-          <div class="certificate-header">
-            <div class="certificate-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
-            </div>
-            <div class="certificate-title-wrap">
-              <h3 class="certificate-title">ISRO Technical Certification</h3>
-              <p class="certificate-issuer">Indian Space Research Organisation (ISRO)</p>
-              <p class="certificate-date">2026 | Research Program</p>
-            </div>
-          </div>
-          <div class="certificate-description">
-            Recognized technical program covering aerospace computational systems, remote sensing data processing, and scientific technology applications.
-          </div>
-        </div>
-        <div class="cert-actions">
-          <a href="certificates/ISRO-2026.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            View PDF
-          </a>
-          <a href="certificates/ISRO-2026.pdf" download class="btn-cert-download">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download
-          </a>
-        </div>
-      </div>
-
-      <div class="certificate-card">
-        <div>
-          <span class="cert-category-tag tag-hackathon">NATIONAL HACKATHON</span>
-          <div class="certificate-header">
-            <div class="certificate-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5z"/></svg>
-            </div>
-            <div class="certificate-title-wrap">
-              <h3 class="certificate-title">Smart India Hackathon (SIH 2026)</h3>
-              <p class="certificate-issuer">Ministry of Education's Innovation Cell</p>
-              <p class="certificate-date">2026 | Internal Hackathon</p>
-            </div>
-          </div>
-          <div class="certificate-description">
-            Selected in premier internal hackathon evaluating national real-world problem statements, software innovation, and scalable architecture design.
-          </div>
-        </div>
-        <div class="cert-actions">
-          <a href="certificates/SIH%202026%20INTERNAL%20HACKATHON.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            View PDF
-          </a>
-          <a href="certificates/SIH%202026%20INTERNAL%20HACKATHON.pdf" download class="btn-cert-download">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download
-          </a>
-        </div>
-      </div>
-
-      <div class="certificate-card">
-        <div>
-          <span class="cert-category-tag tag-industry">CYBERSECURITY</span>
-          <div class="certificate-header">
-            <div class="certificate-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <div class="certificate-title-wrap">
-              <h3 class="certificate-title">Deloitte Cyber Security Simulation</h3>
-              <p class="certificate-issuer">Deloitte / Forage</p>
-              <p class="certificate-date">2025-2026 | Virtual Internship</p>
-            </div>
-          </div>
-          <div class="certificate-description">
-            Industry simulation analyzing enterprise security postures, threat vectors, network access governance, and zero-trust defensive configurations.
-          </div>
-        </div>
-        <div class="cert-actions">
-          <a href="certificates/Deloitte%20Internship%20Certificate%20CyberSecurity.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            View PDF
-          </a>
-          <a href="certificates/Deloitte%20Internship%20Certificate%20CyberSecurity.pdf" download class="btn-cert-download">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download
-          </a>
-        </div>
-      </div>
-
-      <div class="certificate-card">
-        <div>
-          <span class="cert-category-tag tag-industry">INDUSTRY SIMULATION</span>
-          <div class="certificate-header">
-            <div class="certificate-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
-            </div>
-            <div class="certificate-title-wrap">
-              <h3 class="certificate-title">Tata Cybersecurity Analyst Simulation</h3>
-              <p class="certificate-issuer">Tata Group / Forage</p>
-              <p class="certificate-date">2025-2026 | Virtual Internship</p>
-            </div>
-          </div>
-          <div class="certificate-description">
-            Practical forensic analysis, threat assessment methodologies, vulnerability mitigation planning, and enterprise security compliance auditing.
-          </div>
-        </div>
-        <div class="cert-actions">
-          <a href="certificates/TATA%20Cybersecurity%20Analyst%20Job%20Simulation.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            View PDF
-          </a>
-          <a href="certificates/TATA%20Cybersecurity%20Analyst%20Job%20Simulation.pdf" download class="btn-cert-download">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="certificates-actions">
-      <a href="certificates" class="btn-cyber btn-primary" style="width: 100%; padding: 14px 28px; margin-top: 24px; justify-content:center;">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        View All 21 Verified Certifications & Academic Records →
-      </a>
-    </div>
-  </section>
-
-  <!-- Interactive CLI Terminal Section -->
-  <section class="section-container" id="terminal">
-    <div class="section-header">
-      <div class="hud-tag">COMMAND INTERFACE</div>
-      <h2 class="section-title">CYBER TERMINAL WIDGET</h2>
-    </div>
-
-    <div class="terminal-card">
-      <div class="terminal-header">
-        <div class="term-dot dot-red"></div>
-        <div class="term-dot dot-yellow"></div>
-        <div class="term-dot dot-green"></div>
-        <span class="term-title">jyotirmay@portfolio-hud:~ (bash)</span>
-      </div>
-      <div class="terminal-body" id="terminal-body">
-        <div class="terminal-line" style="color:var(--neon-cyan)">System loaded successfully. Welcome to Jyotirmay
-          Biswas's interactive CLI.</div>
-        <div class="terminal-line">Type <span style="color:var(--neon-green)">help</span> to see available commands. Try
-          typing <span style="color:var(--neon-green)">goal</span> or <span
-            style="color:var(--neon-green)">matrix</span>.</div>
-      </div>
-      <div style="padding:12px 20px; background:#070b14; border-top:1px solid rgba(0,240,255,0.15);">
-        <div class="terminal-input-wrapper">
-          <span class="terminal-prompt">jyotirmay@portfolio-hud:~$</span>
-          <input type="text" id="terminal-input" class="terminal-input"
-            placeholder="Type a command (e.g. goal, matrix, bio, skills, projects, help)..." autocomplete="on">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section class="section-container" id="contact">
-    <div class="section-header">
-      <div class="hud-tag">ESTABLISH CONNECTION</div>
-      <h2 class="section-title">GET IN TOUCH</h2>
-    </div>
-
-    <div class="contact-card"
-      style="background:var(--bg-card); border:1px solid var(--border-cyan); border-radius:16px; padding:36px; backdrop-filter:blur(16px);">
-      <div class="contact-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:32px;">
-        <div>
-          <h3 style="color:#fff; font-family:var(--font-hud); margin-bottom:12px;">Contact Information</h3>
-          <p style="color:var(--text-secondary); margin-bottom:20px;">Feel free to reach out regarding AI Engineer or
-            Data Scientist entry-level/internship roles, or collaboration on AI/ML projects.</p>
-
-          <p style="color:var(--text-primary); font-family:var(--font-code); margin-bottom:10px; display:flex; align-items:center; gap:10px;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            Location: Kolkata, India
-          </p>
-          <p style="color:var(--text-primary); font-family:var(--font-code); margin-bottom:10px; display:flex; align-items:center; gap:10px;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            Phone: +91 8017760704
-          </p>
-          <p style="color:var(--text-primary); font-family:var(--font-code); margin-bottom:10px; display:flex; align-items:center; gap:10px;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            Email: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=jyotirmaybiswas.workspace@gmail.com&su=Connecting%20with%20Jyotirmay%20Biswas"
-              target="_blank" rel="noopener noreferrer" style="color:var(--neon-cyan); text-decoration:none;">jyotirmaybiswas.workspace@gmail.com</a>
-          </p>
-          <p style="color:var(--text-primary); font-family:var(--font-code); margin-bottom:10px; display:flex; align-items:center; gap:10px;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="var(--neon-cyan)" style="flex-shrink:0;"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.65 1.65 0 0 0 0-3.3 1.66 1.66 0 0 0 0 3.3m1.4 9.74v-8.37H5.06v8.37h2.8z"/></svg>
-            LinkedIn: <a href="https://www.linkedin.com/in/jyotirmay-biswas"
-              target="_blank" rel="noopener noreferrer" style="color:var(--neon-cyan); text-decoration:none;">linkedin.com/in/jyotirmay-biswas</a>
-          </p>
-          <p style="color:var(--text-primary); font-family:var(--font-code); margin-bottom:20px; display:flex; align-items:center; gap:10px;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="var(--neon-cyan)" style="flex-shrink:0;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            GitHub: <a href="https://github.com/Jyotirmay-ai"
-              target="_blank" rel="noopener noreferrer" style="color:var(--neon-cyan); text-decoration:none;">github.com/Jyotirmay-ai</a>
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
   </main>
 
   <!-- Cyberpunk Floating Recruiter Widget (Bottom-Right Corner) -->
@@ -867,58 +1122,98 @@
         <span>RECRUITER TOOLS</span>
       </div>
       <div class="recruiter-widget-links">
-        <a href="my_resume.pdf" class="recruiter-widget-link js-open-doc-preview" data-doc-url="my_resume.pdf" data-doc-title="Jyotirmay Biswas — Official Resume" data-doc-issuer="Aspiring AI Engineer & Data Scientist" role="menuitem">
+        <a href="my_resume.pdf" class="recruiter-widget-link js-open-doc-preview" data-doc-url="my_resume.pdf"
+          data-doc-title="Jyotirmay Biswas — Official Resume" data-doc-issuer="Aspiring AI Engineer & Data Scientist"
+          role="menuitem">
           <span class="recruiter-link-icon">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
           </span>
           <span class="recruiter-link-text">Preview Resume</span>
         </a>
         <a href="my_resume.pdf" download class="recruiter-widget-link" role="menuitem">
           <span class="recruiter-link-icon">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
           </span>
           <span class="recruiter-link-text">Download PDF</span>
         </a>
-        <a href="https://www.linkedin.com/in/jyotirmay-biswas" target="_blank" rel="noopener noreferrer" class="recruiter-widget-link" role="menuitem">
+        <a href="https://www.linkedin.com/in/jyotirmay-biswas" target="_blank" rel="noopener noreferrer"
+          class="recruiter-widget-link" role="menuitem">
           <span class="recruiter-link-icon">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.65 1.65 0 0 0 0-3.3 1.66 1.66 0 0 0 0 3.3m1.4 9.74v-8.37H5.06v8.37h2.8z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.65 1.65 0 0 0 0-3.3 1.66 1.66 0 0 0 0 3.3m1.4 9.74v-8.37H5.06v8.37h2.8z" />
+            </svg>
           </span>
           <span class="recruiter-link-text">LinkedIn</span>
         </a>
-        <a href="https://github.com/Jyotirmay-ai" target="_blank" rel="noopener noreferrer" class="recruiter-widget-link" role="menuitem">
+        <a href="https://github.com/Jyotirmay-ai" target="_blank" rel="noopener noreferrer"
+          class="recruiter-widget-link" role="menuitem">
           <span class="recruiter-link-icon">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+            </svg>
           </span>
           <span class="recruiter-link-text">GitHub</span>
         </a>
         <a href="https://mail.google.com/mail/?view=cm&fs=1&to=jyotirmaybiswas.workspace@gmail.com&su=Connecting%20with%20Jyotirmay%20Biswas"
-          target="_blank" rel="noopener noreferrer" class="recruiter-widget-link recruiter-widget-link-primary" role="menuitem">
+          target="_blank" rel="noopener noreferrer" class="recruiter-widget-link recruiter-widget-link-primary"
+          role="menuitem">
           <span class="recruiter-link-icon">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
           </span>
           <span class="recruiter-link-text">Email Jyotirmay</span>
         </a>
       </div>
       <div class="theme-picker" role="group" aria-label="HUD Theme">
-        <button type="button" class="theme-dot dot-cyber" data-theme="cyber" aria-label="Cyber theme" aria-pressed="true" title="Cyber Theme"></button>
-        <button type="button" class="theme-dot dot-matrix" data-theme="matrix" aria-label="Matrix theme" aria-pressed="false" title="Matrix Theme"></button>
-        <button type="button" class="theme-dot dot-synth" data-theme="synth" aria-label="Synth theme" aria-pressed="false" title="Synth Theme"></button>
-        <button type="button" class="theme-dot dot-ultra" data-theme="ultra" aria-label="Ultra theme" aria-pressed="false" title="Ultra Theme"></button>
+        <button type="button" class="theme-dot dot-cyber" data-theme="cyber" aria-label="Cyber theme"
+          aria-pressed="true" title="Cyber Theme"></button>
+        <button type="button" class="theme-dot dot-matrix" data-theme="matrix" aria-label="Matrix theme"
+          aria-pressed="false" title="Matrix Theme"></button>
+        <button type="button" class="theme-dot dot-synth" data-theme="synth" aria-label="Synth theme"
+          aria-pressed="false" title="Synth Theme"></button>
+        <button type="button" class="theme-dot dot-ultra" data-theme="ultra" aria-label="Ultra theme"
+          aria-pressed="false" title="Ultra Theme"></button>
       </div>
     </div>
 
     <!-- Trigger Button -->
-    <button class="recruiter-widget-btn" id="recruiter-widget-btn" aria-label="Toggle Recruiter Tools" aria-haspopup="true" aria-expanded="false">
+    <button class="recruiter-widget-btn" id="recruiter-widget-btn" aria-label="Toggle Recruiter Tools"
+      aria-haspopup="true" aria-expanded="false">
       <!-- Desktop: Rounded rectangle content -->
       <span class="recruiter-btn-desktop-content">
-        <svg class="recruiter-bolt-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <svg class="recruiter-bolt-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
         <span>RECRUITER TOOLS</span>
-        <svg class="recruiter-arrow-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+        <svg class="recruiter-arrow-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="18 15 12 9 6 15" />
+        </svg>
       </span>
       <!-- Mobile: Circle FAB content -->
       <span class="recruiter-btn-mobile-content">
-        <svg class="recruiter-mobile-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        <svg class="recruiter-mobile-icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <svg class="recruiter-mobile-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+        <svg class="recruiter-mobile-icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
       </span>
     </button>
   </div>
