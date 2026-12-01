@@ -698,8 +698,8 @@ body {
   top: 15px;
   left: 50%;
   transform: translateX(-50%);
-  width: 94%;
-  max-width: 1300px;
+  width: 92%;
+  max-width: 1260px;
   height: 52px;
   display: flex;
   justify-content: space-between;
@@ -1304,17 +1304,20 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 130px 6% 60px;
-  max-width: 1380px;
+  padding: 130px 0 60px;
+  width: 92%;
+  max-width: 1260px;
   margin: 0 auto;
 }
 
 .hero-container {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
-  gap: 40px;
+  gap: 32px;
   align-items: center;
   width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
 }
 
 .hero-content {
@@ -1326,7 +1329,7 @@ body {
 /* Cyberpunk Hero Avatar HUD Card */
 .hero-avatar-wrapper {
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
   position: relative;
   width: 100%;
@@ -1736,9 +1739,15 @@ body {
 
 /* Sections */
 .section-container {
-  padding: 80px 8%;
-  max-width: 1300px;
+  padding: 80px 0;
+  width: 92%;
+  max-width: 1260px;
   margin: 0 auto;
+}
+
+#skills.section-container {
+  width: 91%;
+  max-width: 1248px;
 }
 
 .section-header {
@@ -1939,10 +1948,9 @@ body {
 }
 
 /* Project Cards */
-#projects.section-container {
-  max-width: 1330px;
-  padding-left: 6.5%;
-  padding-right: 6.5%;
+#contact.section-container {
+  padding-top: 100px;
+  padding-bottom: 100px;
 }
 
 .projects-grid {
@@ -2559,7 +2567,7 @@ body {
 .contact-hub {
   max-width: 780px;
   margin: 0 auto 24px;
-  padding: 36px 28px;
+  padding: 46px 32px;
   background: var(--bg-card);
   border: 1px solid var(--border-cyan);
   border-radius: 16px;
@@ -3431,6 +3439,7 @@ body {
   }
 
   .section-container {
+    width: 100%;
     padding: 48px 16px;
   }
 
