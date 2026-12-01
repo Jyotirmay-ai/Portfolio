@@ -1398,10 +1398,10 @@ body {
   width: 100%;
   aspect-ratio: 1 / 1;
   height: auto;
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
-  border: 1px solid rgba(0, 240, 255, 0.2);
-  background: #f3f1eb;
+  border: 1px solid rgba(0, 240, 255, 0.14);
+  background: #060913;
   transition: border-color 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -1746,8 +1746,10 @@ body {
 }
 
 #skills.section-container {
-  width: 91%;
-  max-width: 1248px;
+  width: 100%;
+  max-width: 1330px;
+  padding-left: 6.5%;
+  padding-right: 6.5%;
 }
 
 .section-header {
