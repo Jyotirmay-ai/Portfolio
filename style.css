@@ -11,17 +11,18 @@
   --neon-pink: #ff007f;
   --neon-green: #00ff88;
 
-  --text-primary: #e2e8f0;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
 
   --border-cyan: rgba(0, 240, 255, 0.3);
   --border-violet: rgba(138, 43, 226, 0.3);
   --border-glow: 0 0 20px rgba(0, 240, 255, 0.25);
 
-  --font-hud: 'Orbitron', sans-serif;
-  --font-code: 'Fira Code', monospace;
-  --font-sans: 'Inter', sans-serif;
+  --font-hud: 'Space Grotesk', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-code: 'JetBrains Mono', monospace;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
 }
 
 /* Theme Variant Classes */
@@ -716,20 +717,30 @@ body {
 .brand-logo {
   font-family: var(--font-hud);
   font-weight: 700;
-  font-size: 1.3rem;
-  color: var(--neon-cyan);
+  font-size: 1.18rem;
+  color: #f1f5f9;
   text-decoration: none;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  letter-spacing: 1px;
+  gap: 10px;
+  letter-spacing: -0.02em;
   z-index: 101;
   cursor: pointer;
   flex-shrink: 0;
+  transition: transform 0.25s ease;
 }
 
-.brand-logo span {
-  color: var(--neon-violet);
+.brand-logo svg {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.28));
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.brand-logo:hover svg {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 12px rgba(0, 240, 255, 0.5));
 }
 
 /* Hamburger Menu */
@@ -1332,7 +1343,7 @@ body {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 28px rgba(0, 240, 255, 0.16);
-  max-width: 410px;
+  max-width: 475px;
   width: 100%;
   transform-style: preserve-3d;
   transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
@@ -1546,14 +1557,78 @@ body {
 
 .hero-title {
   font-family: var(--font-hud);
-  font-size: 3.8rem;
-  font-weight: 900;
-  line-height: 1.05;
-  margin-bottom: 16px;
-  background: linear-gradient(135deg, #ffffff 0%, var(--neon-cyan) 50%, var(--neon-violet) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  letter-spacing: -1px;
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1.08;
+  margin-bottom: 14px;
+  color: #fff;
+  letter-spacing: -0.025em;
+}
+
+.about-name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.12em;
+  letter-spacing: 0;
+  color: var(--neon-cyan);
+}
+
+.about-intro {
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 620px;
+  margin: 0 0 22px;
+}
+
+.about-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 620px;
+  margin-bottom: 26px;
+}
+
+.about-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(0, 240, 255, 0.14);
+  border-left: 3px solid var(--neon-cyan);
+  border-radius: 12px;
+  padding: 14px 18px;
+  backdrop-filter: blur(12px);
+  text-align: left;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (any-hover: hover) and (any-pointer: fine) {
+  .about-card:hover {
+    transform: translateX(4px);
+    border-color: rgba(0, 240, 255, 0.38);
+    border-left-color: var(--neon-cyan);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.about-card-label {
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--neon-cyan);
+  margin-bottom: 4px;
+}
+
+.about-card-text {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.about-card-text strong {
+  color: #fff;
 }
 
 .hero-subtitle {
@@ -1864,10 +1939,16 @@ body {
 }
 
 /* Project Cards */
+#projects.section-container {
+  max-width: 1330px;
+  padding-left: 6.5%;
+  padding-right: 6.5%;
+}
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-  gap: 32px;
+  gap: 24px;
 }
 
 .project-card {
@@ -1943,7 +2024,8 @@ body {
 }
 
 .project-highlights li {
-  font-size: 0.85rem;
+  font-size: 0.94rem;
+  line-height: 1.55;
   color: var(--text-secondary);
   margin-bottom: 8px;
   position: relative;

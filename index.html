@@ -35,15 +35,15 @@
   <meta name="robots" content="index, follow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://www.jyotirmaybiswas.tech/">
-  <link rel="icon" type="image/jpeg" href="assets/favicon.jpg">
-  <link rel="apple-touch-icon" href="assets/favicon.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
 
   <!-- Preconnect & Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Orbitron:wght@400;600;700;900&family=Inter:wght@400;700&display=swap">
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 
   <link rel="stylesheet" href="style.css?v=6.2">
 
@@ -243,7 +243,18 @@
   <!-- Floating Glass Navbar -->
   <header class="navbar">
     <a href="index.html" class="brand-logo" title="Home" aria-label="Home">
-      [JB<span>.DEV</span>]
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-g" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00f0ff"/>
+            <stop offset="100%" stop-color="#8a2be2"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="60" height="60" rx="15" fill="#050a18" stroke="url(#brand-g)" stroke-width="3"/>
+        <path d="M23 19v18.5c0 4.2-2.7 6.8-7 6.8-2.4 0-4.3-.8-5.7-2.2" stroke="#f1f5f9" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M32 19h9.5c4.2 0 7 2.4 7 6 0 2.6-1.5 4.5-3.9 5.3 3 .8 4.8 3 4.8 6.1 0 4.1-3.1 6.6-7.8 6.6H32V19Zm4.4 9.5h4.7c2 0 3.2-1 3.2-2.7 0-1.7-1.2-2.7-3.2-2.7h-4.7v5.4Zm0 10.4h5c2.3 0 3.7-1.1 3.7-3 0-1.9-1.4-3-3.7-3h-5v6Z" fill="#00f0ff"/>
+        <circle cx="51" cy="14" r="3.4" fill="#00f0ff"/>
+      </svg>
     </a>
 
     <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-menu">
@@ -307,19 +318,23 @@
     <section class="hero-section" id="about">
       <div class="hero-container">
         <div class="hero-content">
-          <div class="hud-tag">INITIALIZING PORTFOLIO // CAREER GOAL: AI ENGINEER & DATA SCIENTIST</div>
-          <h1 class="hero-title">JYOTIRMAY BISWAS</h1>
-          <div class="hero-subtitle">> Aspiring AI Engineer & Data Scientist</div>
+          <div class="hud-tag">ABOUT ME · JYOTIRMAY BISWAS</div>
+          <h1 class="hero-title about-heading">Hi, I'm <span class="about-name">Jyotirmay Biswas.</span></h1>
+          <p class="about-intro">I'm an aspiring AI Engineer &amp; Data Scientist who loves turning complex data into RAG workflows, vector search, and practical software.</p>
 
-          <div class="hero-description">
-            <ul class="hero-points">
-              <li><strong>Who I am:</strong> I'm a B.Tech CSE student focused on <strong>AI &amp; Data Science</strong>.
-              </li>
-              <li><strong>What I build:</strong> I create , <strong>RAG workflows</strong>, <strong>FAISS</strong>
-                search, and Python LLM app.</li>
-              <li><strong>Current goal:</strong> I'm seeking <strong>AI / ML &amp; Data Science</strong> internships or
-                Entry-level roles.</li>
-            </ul>
+          <div class="about-cards">
+            <div class="about-card">
+              <div class="about-card-label">WHO I AM</div>
+              <p class="about-card-text">B.Tech CSE undergraduate with a strong foundation in Python, data science, and intelligent systems.</p>
+            </div>
+            <div class="about-card">
+              <div class="about-card-label">WHAT I DO</div>
+              <p class="about-card-text">I build <strong>RAG</strong> pipelines, <strong>SBERT &amp; FAISS</strong> vector search indexers, and <strong>LLM-powered</strong> applications.</p>
+            </div>
+            <div class="about-card">
+              <div class="about-card-label">MY GOAL</div>
+              <p class="about-card-text">To help engineering teams ship reliable AI products—and grow into a high-impact <strong>AI Engineer &amp; Data Scientist</strong>.</p>
+            </div>
           </div>
 
           <div class="cta-group">
