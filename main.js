@@ -150,7 +150,7 @@ function initPreloader() {
   const enterBtn = document.getElementById('enter-btn');
   if (!preloader || !barFill || !percentText) return;
 
-  if (store.get(sessionStorage, 'jb_preloader_seen') === '1' || window.location.pathname.includes('certificates') || Boolean(window.location.hash) || isReducedMotion()) {
+  if (window.location.pathname.includes('certificates') || Boolean(window.location.hash)) {
     preloader.style.display = 'none';
     preloader.classList.add('fade-out');
     document.dispatchEvent(new CustomEvent('preloader:dismissed'));
@@ -182,7 +182,6 @@ function initPreloader() {
     clearInterval(interval);
     clearTimeout(autoTimer);
     preloader.classList.add('fade-out');
-    store.set(sessionStorage, 'jb_preloader_seen', '1');
     preloader.removeEventListener('click', dismiss);
     enterBtn?.removeEventListener('click', dismiss);
     window.removeEventListener('keydown', onKey);
@@ -217,7 +216,7 @@ function initPreloader() {
         pulseDot.style.boxShadow = '0 0 10px #00ff88';
       }
       enterBtn?.classList.add('active');
-      autoTimer = setTimeout(dismiss, 400);
+      autoTimer = setTimeout(dismiss, 1000);
     }
   }, 75);
 }
