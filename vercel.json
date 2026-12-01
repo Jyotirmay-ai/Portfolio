@@ -4,6 +4,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/robots.txt", "destination": "/assets/robots.txt" },
+    { "source": "/sitemap.xml", "destination": "/assets/sitemap.xml" },
     { "source": "/vercel.json", "destination": "/api/not-found" },
     { "source": "/serve.json", "destination": "/api/not-found" },
     { "source": "/package.json", "destination": "/api/not-found" },

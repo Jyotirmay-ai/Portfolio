@@ -69,13 +69,21 @@ A high-performance, cyberpunk HUD-inspired portfolio and interactive verified cr
 
 ```text
 ├── index.html              # Main portfolio HUD & interactive terminal
-├── certificates.html       # Verified credentials center (20 records)
+├── certificates.html       # Verified credentials center (21 records)
 ├── style.css               # Complete cyber HUD design system & responsive styling
 ├── main.js                 # 3D canvas, preloader, visitor counter, modals & CLI
-├── vercel.json             # Security headers, CSP & route blocking rules
-├── robots.txt              # Crawler access control & scraper shielding
 ├── my_resume.pdf           # Primary resume document
-└── certificates/           # Verified certification PDFs & media assets
+├── vercel.json             # Security headers, CSP & route rules (must stay at root)
+├── api/
+│   └── not-found.mjs       # Custom 404 serverless handler
+└── assets/
+    ├── 404.html            # Custom 404 error page
+    ├── analytics-init.js   # Vercel Web Analytics & Speed Insights bootstrap
+    ├── robots.txt          # Crawler access control (rewritten from /robots.txt)
+    ├── sitemap.xml         # Search engine sitemap (rewritten from /sitemap.xml)
+    ├── profile_picture.png # Hero profile portrait
+    ├── favicon.jpg         # Site icon
+    └── certificates/       # Verified certification PDFs
 ```
 
 ---
