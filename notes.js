@@ -2,6 +2,7 @@ const lockEl = document.getElementById('notes-lock');
 const appEl = document.getElementById('notes-app');
 const loginForm = document.getElementById('notes-login-form');
 const passInput = document.getElementById('notes-passcode');
+const togglePassBtn = document.getElementById('notes-toggle-pass');
 const authErr = document.getElementById('notes-auth-error');
 const addForm = document.getElementById('notes-add-form');
 const textInput = document.getElementById('notes-text');
@@ -84,11 +85,20 @@ const renderNotes = (notes = []) => {
   listEl.appendChild(frag);
 };
 
+togglePassBtn?.addEventListener('click', () => {
+  const show = passInput.type === 'password';
+  passInput.type = show ? 'text' : 'password';
+  togglePassBtn.setAttribute('aria-pressed', show ? 'true' : 'false');
+  togglePassBtn.setAttribute('aria-label', show ? 'Hide passcode' : 'Show passcode');
+});
+
 loginForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   authErr.hidden = true;
   const { ok, data } = await api('POST', { action: 'login', passcode: passInput.value });
   passInput.value = '';
+  passInput.type = 'password';
+  togglePassBtn?.setAttribute('aria-pressed', 'false');
   if (!ok) {
     authErr.textContent = data.error || 'Unlock failed.';
     authErr.hidden = false;

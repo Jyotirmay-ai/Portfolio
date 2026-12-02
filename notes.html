@@ -23,7 +23,14 @@
       <h1 class="notes-title">Quick Notes</h1>
       <p class="notes-sub">Enter your passcode to unlock synced notes.</p>
       <form id="notes-login-form" class="notes-form">
-        <input id="notes-passcode" type="password" class="notes-input" placeholder="Passcode" autocomplete="current-password" required>
+        <div class="notes-pass-wrap">
+          <input id="notes-passcode" type="password" class="notes-input" placeholder="Passcode" autocomplete="current-password" required>
+          <button type="button" id="notes-toggle-pass" class="notes-eye-btn" aria-label="Show passcode" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
         <button type="submit" class="btn-cyber btn-primary">Unlock</button>
       </form>
       <p id="notes-auth-error" class="notes-error" hidden></p>

@@ -4175,3 +4175,34 @@ body {
   color: #ff7b72;
   background: rgba(255, 95, 86, 0.08);
 }
+
+.notes-pass-wrap {
+  position: relative;
+}
+
+.notes-pass-wrap .notes-input {
+  padding-right: 42px;
+}
+
+.notes-eye-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 4px;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.notes-eye-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.notes-eye-btn[aria-pressed="true"],
+.notes-eye-btn:hover {
+  color: var(--neon-cyan);
+}
