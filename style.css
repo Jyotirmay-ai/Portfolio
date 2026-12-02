@@ -4055,3 +4055,123 @@ body {
     width: min(250px, calc(100vw - 28px));
   }
 }
+
+
+/* Private Quick Notes (/notes) */
+.notes-shell {
+  width: min(92%, 720px);
+  margin: 64px auto;
+}
+
+.notes-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-cyan);
+  border-radius: 14px;
+  padding: 24px;
+  backdrop-filter: blur(12px);
+}
+
+.notes-lock {
+  max-width: 420px;
+  margin: 12vh auto 0;
+  text-align: center;
+}
+
+.notes-title {
+  font-family: var(--font-hud);
+  font-size: 1.7rem;
+  color: #fff;
+  margin: 6px 0 8px;
+}
+
+.notes-sub,
+.notes-empty,
+.notes-status {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.notes-form,
+.notes-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.notes-input,
+.notes-textarea {
+  width: 100%;
+  background: rgba(5, 8, 18, 0.85);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.notes-input:focus,
+.notes-textarea:focus {
+  border-color: var(--neon-cyan);
+}
+
+.notes-error {
+  color: #ff5f56;
+  font-family: var(--font-code);
+  font-size: 0.82rem;
+  margin-top: 10px;
+}
+
+.notes-topbar,
+.notes-composer-actions,
+.note-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.note-text {
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.55;
+  margin: 0 0 12px;
+}
+
+.note-time {
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.note-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.note-btn {
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  color: var(--neon-cyan);
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.note-btn-del {
+  border-color: rgba(255, 95, 86, 0.35);
+  color: #ff7b72;
+  background: rgba(255, 95, 86, 0.08);
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Notes</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=6.2">
+  <script type="module" src="notes.js"></script>
+</head>
+
+<body>
+  <main class="notes-shell">
+    <section id="notes-lock" class="notes-card notes-lock">
+      <div class="hud-tag">PRIVATE VAULT</div>
+      <h1 class="notes-title">Quick Notes</h1>
+      <p class="notes-sub">Enter your passcode to unlock synced notes.</p>
+      <form id="notes-login-form" class="notes-form">
+        <input id="notes-passcode" type="password" class="notes-input" placeholder="Passcode" autocomplete="current-password" required>
+        <button type="submit" class="btn-cyber btn-primary">Unlock</button>
+      </form>
+      <p id="notes-auth-error" class="notes-error" hidden></p>
+    </section>
+
+    <section id="notes-app" class="notes-app" hidden>
+      <header class="notes-topbar">
+        <div>
+          <div class="hud-tag">SYNCED SCRATCHPAD</div>
+          <h1 class="notes-title">Quick Notes</h1>
+        </div>
+        <button type="button" id="notes-logout" class="btn-cyber btn-secondary">Lock</button>
+      </header>
+
+      <form id="notes-add-form" class="notes-card notes-composer">
+        <textarea id="notes-text" class="notes-textarea" rows="3" maxlength="4000"
+          placeholder="Write a quick note, link, or snippet... (Ctrl+Enter to save)" required></textarea>
+        <div class="notes-composer-actions">
+          <span id="notes-status" class="notes-status"></span>
+          <button type="submit" class="btn-cyber btn-primary">Save Note</button>
+        </div>
+      </form>
+
+      <div id="notes-list" class="notes-list"></div>
+    </section>
+  </main>
+</body>
+
+</html>
