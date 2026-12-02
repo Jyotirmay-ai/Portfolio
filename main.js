@@ -131,6 +131,18 @@ function initHamburgerMenu() {
   document.querySelectorAll('.nav-links a').forEach((link) => link.addEventListener('click', closeMenu));
   bindDismiss(navMenu, () => navMenu.classList.contains('open'), closeMenu, hamburger);
 
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const id = link.getAttribute('href').slice(1);
+    const target = id ? document.getElementById(id) : null;
+    if (!target) return;
+    e.preventDefault();
+    closeMenu();
+    target.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth' });
+    if (window.location.hash) history.replaceState(null, '', window.location.pathname);
+  });
+
   document.querySelector('.brand-logo')?.addEventListener('click', (e) => {
     closeMenu();
     if (!window.location.pathname.includes('certificates')) {
