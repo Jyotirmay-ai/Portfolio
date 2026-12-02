@@ -731,8 +731,8 @@ body {
 }
 
 .brand-logo svg {
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
   filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.28));
   transition: transform 0.25s ease, filter 0.25s ease;
@@ -1852,12 +1852,14 @@ body {
   .skills-focus-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .skills-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 768px) {
+
   .skills-focus-grid,
   .skills-grid {
     grid-template-columns: 1fr;
