@@ -700,7 +700,7 @@ body {
   transform: translateX(-50%);
   width: 92%;
   max-width: 1260px;
-  height: 52px;
+  height: 64px;
   display: flex;
   justify-content: space-between;
   align-items: center;
