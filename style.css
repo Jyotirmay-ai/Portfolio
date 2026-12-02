@@ -4206,3 +4206,9 @@ body {
 .notes-eye-btn:hover {
   color: var(--neon-cyan);
 }
+
+.notes-form .btn-cyber {
+  align-self: center;
+  width: auto;
+  padding: 10px 28px;
+}
