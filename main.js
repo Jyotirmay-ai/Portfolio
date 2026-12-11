@@ -574,9 +574,7 @@ function initDocPreview() {
     if (fbNewTab) fbNewTab.href = url;
     if (fbDownload) fbDownload.href = url;
 
-    const isCoarseMobile = window.matchMedia('(pointer: coarse)').matches && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-    if (isCoarseMobile) showFallback();
-    else loadEmbed(url);
+    loadEmbed(url);
 
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
@@ -604,11 +602,14 @@ function initDocPreview() {
     if (e.key === 'Escape' && modal.classList.contains('active')) closeDocPreview();
   });
 
+  const isTouchDevice = () => window.matchMedia('(pointer: coarse)').matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
   document.addEventListener('click', (e) => {
     const viewBtn = e.target.closest('.btn-cert-view');
     if (viewBtn) {
       const url = viewBtn.getAttribute('href');
       if (isSafeDocUrl(url)) {
+        if (isTouchDevice()) return;
         e.preventDefault();
         const card = viewBtn.closest('.certificate-card');
         openDocPreview(
@@ -625,6 +626,10 @@ function initDocPreview() {
       const url = trigger.dataset.docUrl || trigger.getAttribute('href');
       if (isSafeDocUrl(url)) {
         e.preventDefault();
+        if (isTouchDevice()) {
+          window.open(url, '_blank', 'noopener,noreferrer');
+          return;
+        }
         openDocPreview(url, trigger.dataset.docTitle || 'Document Preview', trigger.dataset.docIssuer || '');
       }
     }

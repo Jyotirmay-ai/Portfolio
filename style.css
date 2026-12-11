@@ -3380,7 +3380,8 @@ body {
   }
 
   .hero-section {
-    padding: 94px 5% 40px;
+    width: 100%;
+    padding: 94px 16px 40px;
     text-align: center;
     min-height: auto;
   }
@@ -3442,15 +3443,34 @@ body {
     margin-bottom: 12px;
   }
 
-  .section-container {
+  .section-container,
+  #skills.section-container {
     width: 100%;
     padding: 48px 16px;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 32px;
   }
 
   .section-title {
     font-size: 1.55rem;
     line-height: 1.25;
     flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .skills-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  .about-intro,
+  .about-cards {
+    max-width: 100%;
   }
 
   .section-title::after {
@@ -3870,6 +3890,14 @@ body {
     padding: 24px 18px;
   }
 
+  .contact-links-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-mini-card:last-child {
+    grid-column: 1 / -1;
+  }
+
   #contact p {
     word-break: break-word;
     overflow-wrap: anywhere;
@@ -3903,6 +3931,7 @@ body {
     color: var(--neon-cyan);
   }
 
+  .recruiter-mobile-icon-close,
   .recruiter-widget.open .recruiter-mobile-icon-open {
     display: none;
   }
@@ -3980,7 +4009,7 @@ body {
 
   .sim-output-box {
     min-height: 130px;
-    max-height: 200px;
+    max-height: 55vh;
     font-size: 0.8rem;
   }
 
@@ -4013,8 +4042,17 @@ body {
     max-width: 300px;
   }
 
-  .section-container {
+  .section-container,
+  #skills.section-container {
     padding: 44px 12px;
+  }
+
+  .contact-links-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-mini-card:last-child {
+    grid-column: auto;
   }
 
   .section-title {
