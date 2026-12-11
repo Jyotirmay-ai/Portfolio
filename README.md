@@ -72,7 +72,7 @@ A high-performance, cyberpunk HUD-inspired portfolio and interactive verified cr
 ├── certificates.html       # Verified credentials center (21 records)
 ├── style.css               # Complete cyber HUD design system & responsive styling
 ├── main.js                 # 3D canvas, preloader, visitor counter, modals & CLI
-├── my_resume.pdf           # Primary resume document
+├── Jyotirmay_resume.pdf           # Primary resume document
 ├── vercel.json             # Security headers, CSP & route rules (must stay at root)
 ├── api/
 │   └── not-found.mjs       # Custom 404 serverless handler

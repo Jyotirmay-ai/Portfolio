@@ -7,7 +7,7 @@ Allow: /index.html
 Allow: /certificates
 Allow: /certificates.html
 Allow: /assets/certificates/
-Allow: /my_resume.pdf
+Allow: /Jyotirmay_resume.pdf
 
 # Disallow scanner and probe paths
 Disallow: /.git/

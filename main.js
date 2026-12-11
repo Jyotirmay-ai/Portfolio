@@ -475,10 +475,10 @@ function initSimulators() {
     frag.appendChild(el('div', 'sim-heading', 'JYOTIRMAY BISWAS — CAREER GOAL & SKILL ROADMAP'));
     frag.appendChild(appendSegs(el('div', 'sim-body'), [
       { tag: 'strong', text: 'Ultimate Objective:' },
-      ' To work as an AI Engineer or Data Scientist, contributing to real-world machine learning models, vector search indexers, and data intelligence pipelines.',
+      ' To work as an AI Engineer or Data Scientist, contributing to real-world machine learning models, computer vision, and data intelligence pipelines.',
       { br: true }, { br: true },
       { tag: 'strong', text: 'Active Learning & Hands-on Foundation:' }, { br: true },
-      '• ', { tag: 'strong', text: 'AI/ML & Vector Search:' }, ' SentenceTransformers (SBERT), FAISS Vector Indexing, Retrieval-Augmented Generation (RAG), Groq LLM API.', { br: true },
+      '• ', { tag: 'strong', text: 'AI/ML & Vision:' }, ' Python, YOLOv8 (Model Training & Fine-Tuning), LLM APIs.', { br: true },
       '• ', { tag: 'strong', text: 'Data Science:' }, ' Data cleaning, statistical filtering, Pandas, NumPy, and feature processing.', { br: true },
       '• ', { tag: 'strong', text: 'Systems & Tools:' }, ' Python core & async programming, Linux, Docker, Git, Cursor, and Claude Code.',
       { br: true }, { br: true },
@@ -792,10 +792,11 @@ function initTerminal() {
     certificates: certLines,
     skills: [
       { cls: 'text-neon-cyan', text: '[TECHNICAL SKILLS MATRIX]' }, { br: true },
-      '- Programming Languages: Python, Java (Basics)', { br: true },
-      '- AI/ML & Vector Search: SentenceTransformers (SBERT), FAISS Vector Index, Groq LLM API (Llama-3.1), RAG Architectures, TF-IDF', { br: true },
-      '- Data Science & Analytics: Pandas, NumPy, Data Cleaning & Quality, Statistical Pre-filtering, Feature Processing, Model Evaluation', { br: true },
-      '- Tools & OS Environment: Linux, Docker, Git / GitHub, VS Code, Claude Code'
+      '- Programming Languages: Python', { br: true },
+      '- AI/ML & Data Science: Pandas, NumPy, LLM APIs', { br: true },
+      '- Computer Vision: YOLOv8, Model Training & Fine-Tuning', { br: true },
+      '- Tools & Platforms: GitHub, VS Code, Linux', { br: true },
+      '- Core & Professional: OOP, Computer Networks, Analytical Problem-Solving, Collaboration'
     ],
     projects: [
       { cls: 'text-neon-cyan', text: '[FEATURED PROJECTS]' }, { br: true },
@@ -806,7 +807,7 @@ function initTerminal() {
     ],
     goal: [
       { cls: 'text-neon-green', text: '[CAREER GOAL & VISION]' }, { br: true },
-      'Actively aspiring to become an AI Engineer or Data Scientist. Focused on building practical experience with vector search, semantic embeddings, data analytics, and modern AI tools. Open to entry-level and internship roles!'
+      'Actively aspiring to become an AI Engineer or Data Scientist. Focused on building practical experience with Python, YOLOv8 computer vision, data analytics, and modern AI tools. Open to entry-level and internship roles!'
     ],
     contact: [
       { cls: 'text-neon-cyan', text: '[CONTACT INFORMATION]' }, { br: true },
